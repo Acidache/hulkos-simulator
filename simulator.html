@@ -14,7 +14,7 @@ button,input,select{font:inherit;border:1px solid var(--line);background:#fff;co
 .notice{color:#944123;white-space:pre-line;overflow-wrap:anywhere}.notice:not(:empty){padding-top:8px}.details{font-size:13px}.details input{max-width:145px}.hidden{display:none}summary{cursor:pointer}.full{grid-column:1/-1}dialog{width:min(90vw,650px);background:#fff;color:inherit;border:1px solid var(--line);border-radius:10px}dialog::backdrop{background:#10243d66}textarea{width:100%;min-height:220px;color:var(--ink);border:1px solid var(--line);padding:10px;font:13px monospace;resize:vertical}
 @media(max-width:880px){main{grid-template-columns:minmax(0,1fr);padding:12px}.header-inner{padding:12px}.board{height:330px}}@media(max-width:480px){.brand{gap:10px}.brand img{width:72px}.brand h1{padding-left:10px;font-size:16px}.header-inner{gap:8px}.node{min-width:72px;padding:5px;font-size:12px}.node small{font-size:9px}.port-tag{font-size:10px}.terminal{padding:10px}}
 
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-heading h2{margin:0;min-width:0;overflow-wrap:anywhere}.workbar,.work-actions,.case-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.workbar{justify-content:space-between;gap:10px}.case-picker{padding:4px;background:#f3f7fa;border:1px solid #e1eaf1;border-radius:8px;max-width:100%}.case-picker select{background:transparent;border-color:transparent;min-width:0}.work-actions button,.action-menu summary{border-color:transparent;background:#edf5f7;color:#175163;font-weight:600}.action-menu{position:relative;flex:none}.action-menu summary{list-style:none;padding:7px 10px;border-radius:6px}.action-menu summary::-webkit-details-marker{display:none}.action-menu summary::after{content:' ▾';color:#52778a}.action-menu[open]{z-index:5}.menu-body{position:absolute;right:0;top:calc(100% + 5px);min-width:145px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #10243d25}.menu-body>button{text-align:left;display:block;width:100%;border-color:transparent}.menu-group{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px}.menu-group+ .menu-group{border-top:1px solid var(--line)}.menu-group span{grid-column:1/-1;white-space:nowrap;color:var(--muted);font-size:12px}.menu-body .danger{color:#a23936}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-heading h2{margin:0;min-width:0;overflow-wrap:anywhere}.workbar,.work-actions,.case-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.workbar{justify-content:space-between;gap:10px}.case-picker{padding:4px;background:#f3f7fa;border:1px solid #e1eaf1;border-radius:8px;max-width:100%}.case-picker select{background:transparent;border-color:transparent;min-width:0}.work-actions button,.action-menu summary{border-color:transparent;background:#edf5f7;color:#175163;font-weight:600}.action-menu{position:relative;flex:none}.action-menu summary{list-style:none;padding:7px 10px;border-radius:6px}.action-menu summary::-webkit-details-marker{display:none}.action-menu summary::after{content:' ▾';color:#52778a}.action-menu[open]{z-index:5}.menu-body{position:absolute;right:0;top:calc(100% + 5px);min-width:145px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #10243d25}.menu-body>button{text-align:left;display:block;width:100%;border-color:transparent}.menu-group{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px}.menu-group.hidden{display:none}.menu-group+ .menu-group{border-top:1px solid var(--line)}.menu-group span{grid-column:1/-1;white-space:nowrap;color:var(--muted);font-size:12px}.menu-body .danger{color:#a23936}
 .node{display:flex;align-items:center;gap:7px;padding:6px 8px}.node-icon{width:39px;height:32px;flex:none;object-fit:contain}.node-copy{min-width:0}.node small{font-size:11px}
 .links:empty{display:none}.console-panel:has(.action-menu[open]),.panel:has(.action-menu[open]){overflow:visible}
 @media(max-width:480px){.node-icon{width:25px;height:23px}.node{gap:4px;padding:5px}.node small{font-size:9px}.case-picker select{font-size:12px}}
@@ -31,7 +31,7 @@ button,input,select{font:inherit;border:1px solid var(--line);background:#fff;co
 .device-types label:has(input:checked){background:var(--tint);border-color:var(--accent);color:#005d6b}
 .device-types label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .device-types input{position:absolute;opacity:0;width:1px;height:1px}.device-types img{width:30px;height:30px;object-fit:contain}
-.device-model{margin-top:14px}.device-model label{display:block}.device-model select{width:100%;min-height:36px}
+.device-model{margin-top:14px}.device-model[hidden]{display:none}.device-model label{display:block}.device-model select{width:100%;min-height:36px}
 .device-picker-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--line);background:#f8fafc}
 .device-picker-footer button{min-width:72px}.device-picker-error{margin:10px 0 0;color:#944123;font-size:13px}
 @media(max-width:360px){.device-picker-body{padding:16px}.device-picker-footer{padding-inline:16px}.device-types label{gap:5px;font-size:12px}}
@@ -73,6 +73,7 @@ body.console-expanded-page{overflow:hidden}
 .topology-guide span{display:block;color:var(--ink);overflow-wrap:anywhere}
 .topology-guide article[data-overlay]{border-color:#6554a2;background:#f2eff9}
 .topology-guide article[data-overlay] strong{color:#514085}
+#deviceCableMenu > #removeTopologyDevice{display:block;width:100%;margin-top:4px;color:#a6342d}#deviceCableMenu > #removeTopologyDevice[hidden]{display:none}
 #deviceCableMenu[data-dragging]{opacity:0;pointer-events:none}
  .topology-label{position:absolute;pointer-events:none;white-space:nowrap;font:600 11px/1.35 system-ui,sans-serif;color:#174c5d;background:#f9fcfd;padding:2px 5px;border:1px solid #b9d8df;border-radius:4px;transform:translate(-50%,-100%)}
  .topology-label.group-label{transform:none;background:#e7f5f7;color:#17556a}
@@ -89,7 +90,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
  #workspaceSplit:hover::after,#workspaceSplit:focus-visible::after,#workspaceSplit[data-dragging]::after{background:var(--accent)}
 }
 </style>
-<header><div class="header-inner"><div class="brand"><img alt="Micas Networks" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARAAAACGCAYAAAAVQtX/AAABWGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kLFLw1AQxr9WpaB1EB0cHDKJQ5SSCro4tBVEcQhVweqUvqapkMZHkiIFN/+Bgv+BCs5uFoc6OjgIopPo5uSk4KLleS+JpCJ6j+N+fO+74zggOW5wbvcDqDu+W1zKK5ulLSX1jAS9IAzm8Zyur0r+rj/j/T703k7LWb///43Biukxqp+UGcZdH0ioxPqezyXvE4+5tBRxS7IV8onkcsjngWe9WCC+JlZYzagQvxCr5R7d6uG63WDRDnL7tOlsrMk5lBNYxA48cNgw0IQCHdk//LOBv4BdcjfhUp+FGnzqyZEiJ5jEy3DAMAOVWEOGUpN3ju53F91PjbWDJ2ChI4S4iLWVDnA2Rydrx9rUPDAyBFy1ueEagdRHmaxWgddTYLgEjN5Qz7ZXzWrh9uk8MPAoxNskkDoEui0hPo6E6B5T8wNw6XwBA6diE8HYWhMAACXRSURBVHic7Z0JeFTV2cf/77mTDcImQmyt2n51qeCCIigKmEyqVsW6tJkErFRbRUmANmEngCMQdkILZFLcN5ZMqrgVP62ZRBYRqVYtgttX61IVcGEPSeae93vOTSYEkszcJDPJJJzf8wTuzD333HNn5r73nHcFNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0muZACAMpK1b3hWH8iBkmTOk3DJjV24b/M3z9zsfjxlWgg5K24fU+BugnDe1jlv8uunLQzub2PbRgzWkOiMEE6mQCH5Tt2fEa3G7ZogFrNFEnQDzFKwQhq8GdzJsq/bhl4zjXHnQwMjZtHUEQDxMhrqH9DF6y5oqBE5rab//53m7du3EBQ4ygOt8RM39MzKNKstJLWzp2jSYcCEQaosExMXjDmqV0IDI2b7tXkFjVmPBoLhcserxz965UCohb6woPBRGdySReTi7w/iKc59RooleAWNMc+jEZMVtSVhRdh3bOtevXxw3fvG21ANyR6L9XYtxMEC5qbD8RHELgUSVoInF+jSbqBIiCgC5C0PNOT/Ef0U5J27ChV/duJ/sIGB6ZE3gNgO4M1YxASSd1SrgpImPQaKJRgFgQCSIsdXqKHug/amUM2pmyNEbEbyXQ5ZE6R/Ll5mkAnWSnrSD0i9Q4NJroFCA1EIk7u1900ssDVzzWE+2A4Ztev8phGK+BGra2hAu/MGxbWIiktsZo2hxHG547OdFI2Jq8fPWwsrEj3keUkrFp6z0ALadW+Kw2fb/jC2dSn11qiRKqLbP4B6KAQfnekxIcsgc5ZGe/dHQWMKUQXG5W0P49+4wv33O7KtEOuLzw8d6OSqObwzC6MFOC6ZCHpUmHpFG597XRI3ejnTMo33tSXIL8IZlcrTsTxt4KOvL9a6NHKusoR68ZNyS8j6V0+bIyXkY04XaLET+/fjEI2c3tojlm3FSPdyaI7gvR82fmrkPnlLnvOILWIs1rDHWaFzjYMRiEQQCfQ4wzQdS10VFaHwHvImA7M7/DzBu5qvzVsuw79qINGfxn7+mxDjiJKJnB54HobKWja6w9AwcA/gjM7xDgq6yoLNmYfdtXiGJSPN7+RDQMzEMBupgI3Rtqx8zfg/APgDYz89rSTNcH7UyAKNgE8x9KMtMLEAWklZYmOmI6ryaiG1rST3MESF+3NzYpCX8n0NAG+2Qul4yry7JcmxBhlJ6qy4U9UgWxC6CbiKhHiztllgxsBKGovBxFW3Jc36EVSP3T6iQZ67iVCCMJdGFL+rIEI6CU6Q9+vYufDjbLSi4ovlUIFAbvT6aVjk5/CWH4vrr263EHgcYRoVluE8zYCpZ5vqz059uRAKmGmQvl7h3jytxuP9qIW0pf/1F8jHgeRC1WUjbXkSzZ/Ui8SOo8n4DRAMUe7ZC3sZT3+MZkvIUIT3c7xbNaumWB6IeROo8ShsS0RnJVfumYEe9F4hyDPav+J5ZipwB8O4HCrrhn8H8AzPTt2rGqIS9hZ4H3dhL0SLA+JPOw0kzX31oyDqdn7bUEURAuPR0zv8rA3aFmJFElQBQMlMgjB3/dFtPcERtf7w8yngfhB+Hor7kCJMCly57smihiL5WQnZjlB5HWFSUXeBOFwBQCqWVbJ7QWalZCVIQqc4ZvXMb/haNL9dl1dsTMAcRo5TuDSMO8zTT9I4//jiItQNSso1u/7kuIxFiEGWvpxvi9LzOtOKqsMMEgINWI67x16J9XndWa583YuPVmCGNDuIRHONg67jf7S8a4/l46JuPZSAuPlILikULgYwLltqrwCJj3lW9NjNjuLChyV/vDNB9nQdENiY7YneqmahXhoSAaIAzHWykFxZloJdRMtXu/HusiITwUSi9EBG+qpyir3QgQC6KzHTExW52FXmdrnG74pm0TSYinWv3GiQKGLPP2cnq864TAY3asP5GEQPEkxL1DhsCWL8zxJLvdjlSPdyEJ8Vwkl16NQUQJQqDA6fF6WioE7ZzO6N35SRBdH+HzgEksVw+Y9iNAqr+MHmB6KbWg+O5InaP/ypUxIzZte5AIC4+POzkRuLJg7YDYGHqHiNq9V6ty7RdJfdaDaGJbj4WIRjudeO7MZcvCGidVF2dB0XgQ/QqtgLo3BOH+5MK150WTH0hIrOkn4S+pBcV9Sso4B8UuM1x9j9i4sQco/ikQUhBFpHqKH2XiM4O1IebFJZnpz7ToPAXeXzPhcQAJCBeMChA71MMRrchgz6oecYhZD9BlzTmeGX4QvwvQB5D8KREfAIkKpXsSTMq8ezqA/2HC+WqWZKdPAl13uuMH6wD5XLifTclL1/yYSMyx257BbxDIy9K/xS+Nr4SA+n5OIcJAAv2KCKG9qwlxAuLJ/qNWDnjz/rur2oUAqUVgXGoKzt7b35vx5hTXvpZ2l1b62pkgxwsgnIMog4GLCHRB0DaEVS05h7PQexsYjxKRaJ4Jk/8J0KsEvMGm+WF5pfhP3P4d+wPWM2WK7tnLTDKkOJ0E+rBAf8GUopamCDOD8r0JcYS/NVV4MPgImJ8BY3XFwYNlmyf//kCoY9R19e4pBwiDbgQhHSAlWBqFCNeCxUCEGRFv3AvYiAJn/pIh7/RlZrzYwN6Ple8igPyUFWtShTAeCGXBUeZvZSYGcH/7EiAKol9078pbBntWDduUeeu/m9tNxqatQwTROoDahRt9uElZUeQi4BGluGyquZIkFVb6ee2mP7g+C9a2xi/i85q/zQAeUO87l639KQyRQYTfh8Xc6HaLhHh6UsmRJhx1GMwF8rB/YdmEEd805XTqut6rvp7NcLunJPfqkyYI04mo3tS+FkLPcJvY1c84ZEPmT/gIhvhyMv4bqmnpmOElg/K9lyTEYz0RLg3WlkDT+o9a+UhgFhK1OpAGITo3DrFvOFcUNehkFYoRG7eOJBKvnKjCI9mz9jJh0BNNW2LwZ6bEb+SuHWeVZKUtDCU8gqFMtL4sV17J7h1nSmn+ihnvogU4e/WZSoRbmuIiUOXn80oyXZOaKjzq4XbLsixXkdy94yKWcqK1fGsFOsXzdSGXUcos7keGL8cVUngEUA595Uf4OiV4Gu0W/A4x5u07r0K0vxlIXYlu0CsphUX3lI5Of9juUcM3bpsNgdwTTlNaxxMTUJamOo5poX6EjIXlFZi1JSetPKyDcbtlKfA03O5nnL3OVbORBU31cnUu8w4EkbsJnqP3+UanzWpJ3EdDlFUv2xZfWbD2VYPEOgKdiggiQcmhnvoMvOAb53qjqX0rIZLi8d4hgLI6nVUwUGxK9rw6xrXl+GPaRoCo6RXjIQia3Rzrh/IoJNBDzoKiPr49OyeFyhOasWnrYDASWCK/JcMmwt0gtM9EPrGOR+2aNpl5DwgZvkyXL6JjcrulD3hgyNInXoiJi3uSiGyZ7a1UEDH0mK0AR2YJwu2+0a4nEEFezcrYNtizamgcYspAdFqkziMIfUK3Iltu6A1Rmul6NbWw+Fkwzpfgv/Bh/yPBZmttNAMh9mWl5aUUFr1PEI831/+ChBifmtT3nCMLHhoRTAm2dvClG6HiL1rIiE3bVCKhdidAUj1Fv1E6JFuNGf+WjGvKMl1KydYqWIFpad6rnSlyMZEImXCq64XdxxDwMzt9s+VJGVnhEUDp5oYWrL3GQcbWYMF5LYEZvSjEI5ckf9qSc5hHDt5eln3HPjuztTbVgZSOTn9KqmhB5i9b0M2w+K5dNivTVhiH1mFQLt1MtNRWY+bPTX/FlWVZrSc8ail2mb7M9GwwKwtDoyQvfaS7EBS0zVHkQl+W61G0IhuyMnayKUNmlWsuRAi5BJUidJtg1ISR2FrqtbkStTTT9eYR0xzAzG82vxc6X8QZbzgL1kQsW1h7JdER+0cCnWwn7qGK5TVl437zBdqQkkzXrI3jXI1OmSkuUQUYdgvZEfO2Eh9NQxtQOibdy8zPRaj7kG4MRHQJWomoUKJuHjv8y/7ulUO79+7xeHO964ioF+DwOT3Fc8ByFxMRgYXawVIFW0hiJrJekyQhiWTNfmG1kaSOEaoN+NuSLNfD4Va4tTbqac2gbFtKJinvVk9PRAfcmB+GIIy14xjG0n8HikeEzfGwqVRKOTHOENeH26mOgc8JOD9YG2L+LdK8c8LpeBnVAkTxpvvuw8rHK9VTlAcSU5vVCSGOgNkgUaOZrfnXmmcpWRFoJqy5V6BVdZvqVwy8KyvMG9u78FCIuMTbGkskUxdmPO3LSl+DKKd3LzkMMEIGOxL4YV+E0gPYZdOYjA+dnqJiIgrts9EUmN8CUfDqBkQ/SU3h3JJiKKtTRGnzJcxxcElm+jQGj2wtu/qxZ+envjlUfnlZ9nCV46HdQ+Df2fHI9LO/XWTKJzIy7Mw+qti07eYdUYgsB7qwIvF3my3vTS3w/h4nmACxUCY3Zr/TMie2AjWp9+4tyXSlvTtx5CF0AKzAJxtJkZjpoQ1Zw5XHaFSjXNYBHhaqHYGfjZbr8Y12qQqCYU196BuTvpGB0HoqtRoX9IDTU7Ss+rM7gQSIwpc1/DVZYQ5k5u2RPA8zHySWtyjlXUdYtgQwYFxjR3CaJi9BOyAuxrxUhcuHasfMjyF6YDBejkCftr4z5WOlcoUkxNNOlVpRuf6fMAJEoZYSFQcOXM7g9RE5gfJ5IDmopZGtUQnzVTYabdww1tWo63I0YRjGUDsPA7nnsN0pfqsgSW4Id5+7drOnJpWiLYhwhiHwZGpS3/dTPN5R/d0rO50QAkShHMR8PvySwX8OZ7/M7DsgDw8sG50R0RlOm0EIGZ1KEk+jvUA0IGQTYHOrZqq3AZn8NsKMCuojyb+zvGybxlmCaGW33j2+cHqKFw1d7v1JhxcgtU5Go11/hMQ9Vu6GFsIsl8vdO655Y8xvv0UHZMjSJ35gx1eiSiKyruphhJlDprhk5tcRZUgSH0ai35Ks9FIwcppzrIo7IsKEGAMfOwu9T6d4vFd2bAFSQ0lW2kqW/l9YtSyaBVdC8p2+zPQ2zfweaWLi4861Y33Z8O2ONjV12ibNaxAh9NOSRNRdT1mW6yCY90ei75Is15+Z5ZSW5aKlmwVRWarH+0+np/iOppacbVcCJJC7oFJKNT3/qCnHMXgXSzOlJMv1EDo6kkPnNmV8HCoIMVoYeGV5dztRxNL0R6U+hwkRq33jy0xfoNL6Kv1Pizoi6keEh7v36/F/Komy3XSM7U6ABJx0DpfzZcyszGQhUW7ysqryEmXZwQkAQTRaLa4O7aZcYyIciXba+aURlddEjPCmQziOktFpayXjIjXhaXFnKpKYxIozYn7wLztJzdulAAnkLtj39vfXcE22q8Zg5tXlRzCkrWM8WhWBkDccEYVM4RctMMiWAKk0yjuED09zUAGQJaPTUqoTNYXF9eEsApU4PcWFKoSgwwkQhUqr5hudNkpKmVNPI20lxJFTfJmuW7fkuCL6BIg2WHJoL15WyY/bB1UQtUl8g9GpSrZZ7EswmMKYuDoEpVkZT/syXReYMG9QlsaW9keEe5KS4FPFxzucAAlQmpW+VEKZelURZAXvk5JvqFkfnnBIlVU8BEyRyVcRCeyu72VsfLReU2Irn4/LRme84Mt0pVb5+QJm+aAqI9rczgh0RTwn+GrysXY8AaJQpQH9fr4CzK9IxqWlY9Ij43zWDiDJdsqCRjT1XjiJEYYtKwaBTkGUcaaljGy7HLwbxrr+5ctMv6v8CH4EiclNcUCriyrWnRBP61U1vA4pQAIfVkmm66pQBYE7OkKKkBYqAn4cbG0bbaZQBodMgkwwwl42oqX8yDjltGgoWqZ0hioptm/Xjp9WL2/wYlMd0VTGdtGr05wOK0A01ezd/v1HoR3uyOjVW17cXj4zsmG2FyRbLZGOXQzixks+tAUqm7y1vEm7jv3ybGYuZLAtHZOCiLJVdv/Aay1AOiA1NTt2hGonWKSincCg0JYFoqiqMqhgoD+iFKvMRqYrk6rQz3ZGQFKZc4yZgZdagHRQCPxKyDatVFs1PHDIpNiqcppVvCqKIFAyopySca4dcvehwQCetdNeVdxLWbG6r9rWAqSDYrKNxDOEi1KWrb0Q7QGzyl5Uq0G3IUoYuOKxnqAmVc1rM1QQ4qdVX6UDXK/2S0MIYaisfVqAdFS+ML8uBTikCzXFGJPRDvCNufVTW5XsiDIjmUCnKXSmTumtXWi8JXw8blxFVWXVb+3oRBhkLX/1DKSDon4MkFbd2KAQc3qqZ3XQYt5RA/EaO8m1OyVQJqIAIh6NdsaGP9z6EZiKbDRVrvNagHRkqiQ/GLKRlYje8UAkslWFm8pKrFZJ1EI2ZJ5ZXcqz7XCu8N4ctOh2NCP5aTspAZSPS9T/aDQt84th5pDZ1gg0MKV3H5vFmiJPYyHlVmFvxl9DdkDUFXExoYVnhOir/GsMmot2iiT8y067pPLOsVqAdHAI/ntriksHb0c0w+kpTkMbozJldT6/R6NlK03TXGyzq2HOgqIJaAOSeuE+u6U3oxGzsiJkUKL6TW0u//yQFiAdnJLMEUrxGPJpbHlLEq9KWbHW0q63xazDWVh8v8qUFaxd2djh/2BGsZ0+iWhBaoH312hFkgvXDiPCpFY519JHujsLi+91Fnhzw9kvxTtChwQwf6Oc0rQAOQGQRw5OslNegEAxJIy/qoQyaEWUvqJ7vx4+Au6ydYCsnKgyqtkrbYDVyQXedLQCzoI1lxss1qrzRto87Cz0zjHiOn9KgBsC0wevWBs2N34DYkioNkRkZX/TAuQEQBVLlsx32VvKwKESyjg93lUNRV+Gm9TC4gyOc2wHkXJksm3SJWmvwLYSigZhdc1TOmIxKSke7/UkHH8HUedInUOF1KcWFi1IFAn/IVCupeupvsb4OMNYdXygW7Nwu1WaQzsFyTar/7UAOUFQ0crMPNtueyIakZCAHaoMQLLbHfbcIUML11yU6vH+L4A1dop/H0/JnvcW281IZ+X+FDTH6Sn+33BkIq9LsvuR+FSPdyERPa9SkiACDFnm7eUsLM5PQMIngJhE1GCCpUtEUucnWvpdpfTuo4qxh3YurIJVPFwLkBOI0t077rNjlQlAoCRVBkAk9Xnf6Sn+o1pzt3AI5CxYe7XT413ngONNEIUsftUobresMM3fMPi/tk9OuDrGQdtTPUVzLS/RFqBu1BSPd4RI6rwTRBMjGXEryYwB812hBBSBfm0k9V3X3O/JWeC9XQCLQrVj8Du+ca431Ha7yUqlCQNut/xs2bKM0x0/eE7dTHYPI9BPQVhqxHde4PQUlzDjBQa/hj07tofKbq9u1E5G3CABcQ2YblBFjsL1XW4eO/zL5ALvMEG8sZGnckN0UsXbu4iEcc5Cr1LGPrFrFzapWis2jqXkAu+FBugWEN9u5Q8NgVo2tlS4qOt0eormADTfRvNhIi7xbaeneKIvM02ZvEMuW50rVp1BImYBiGzpiqTEvMC2FiAnoIdqN/fKm7v1PmldU4RINRSrAqnUn3VP9O5b4fR4/wPQpyDsBfgwGAYRdWVwDwDnqFnM0cPDfz1lWa63U1asuYmE8WyT9A9EnQm4HcDtpyThcJLH+zoIO5jxiWDsM0FHBCGBwV0F0xkgPhuEgQCdZPdiWLneE78FkDpPi9i1m5Ym9eY0IgoZ3VsjpL2pHu9OBj8lmV46zOU733g1Ye8FA4/EnxQnehDFnAGBgaJ6FniVXcUvMzaWZblqPVW1ADkBedN99+Fkt/t60fvcQiJxZ7M7IsQR6BwlKAJvBO4rasUcOqrUR8ryomuEA3+zU1CrAToRkcpA7iQ1bFKWiDrXYV1K066HmT+uMM1r4xxGWEy6aobUs2DNzTFw/AOEBvOT1oPoXAJNNwjTu6ATUq0c680PE2LGXsjKY4IVtQ7kBEUtPVSqO5Y81pZJNMopHZu+WZr+K5i5zbPRMeM1edg/SC09wtnvhqzhnzP7b45UoaqgMCpUEXplAav7thYgJzi+LNcKCTlAKcbaeiwqixqz/FNVFT5uzvGlY0a8V3HgwAAw2wkGCztsTTzkn+Tug6llE0aETMHYHFRtI5YyhZn3oBWTWpvMN1nlNI9DCxANVIFxuWvHJWo2YicFQER+pOB10qw635eZnt2SMhyqGHtJpitDMt8I5s/RSjDzB9Lvd6rxR7rAt29Mxlvwy0HM2IpIw/yhZAwpy3Ipk3s9tADRHF3SZLlWHC7HWZCYDUbEC4+rvBOq8JesMvv5RrtuKRs74v1w9V2a6Xpuz6Ej56raQBF9WjN/KZnvlrt3nFc2dnjLK8M1JR1hKV/Bkqe3pGRD0O9GyiV7Dh25WCmqG2unlaiaetm7Aczs7145v1vv7iMBcZvKqhVOPweVf5OI1kiJVWVZrq8j9RW8O3GkCgpbcMGix1ecnBg/khh3gGhAOPpm5lclo/DAO98/XZODtvUpdpm+YuQlF3gfEiwnkBCjW+rMpvRhxHgcfrlQCalQ7cPyoxj8Z+/pDmHa0wwrOzKMChVqjnZG+satFxLBdvXyyir++umUy75oqmfjAVQGnRl2wVeVofwvwonyE2DDcSOxuBLgISppTxO7+IqBjSThY9N8xc4PM1IkL1/9MzIc1xEhlRiDA+7gIWHsBmGLZF7P/sr1dkul9nV7Y+PxfdAH9Zvv9ahQwgAt5IoFD3WJ7dLlBgLSQJRK6qdiA6sgG3MpMZ7bewB/fXOKa5/dc7Z5vQpNu4OSlz15qmHEnCWJziJGLxB1YSCRiBlMRxj4jpi/MhkfUNWhnSoWB1GKM997KseaPyPhOJ1JdiFJgZtuHxHvZaIvj+DI9tdGj4zKwt0hnN5+agD9JOF0AN0EU3cWLEj560DsZsZnfja3b9jz/gfKyTBYZxqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0TSI9kTVtIhps/IzmKzsY6gkXr9k+oRj8kXUJXdO/j2SmYhxYO7M8fXq9k67b0kKi2AFmfireTMm1OZ0nTJ76c8J8qxg4yOJD+feO77E6j9v6fUs5ek1sSxvzJ854c3j209wL+odY4hfqe1vP//gwfvvv79enEvunPybJbNVO8UP8+VFMyY16pqfM2fJafEsbiJilUmsF8DfS9AOKfHsgpk5VmmEYEydveQ6oF4aSAnwLj5U9er8+VO/b+zYyXMWDxZM56ttE37fwhmTj8mVkp2dn9CpJ36rvpOatz6dN2P8+nr9uOefLhyxI6zkUYRyAt6WB8ufmjdv2rc6mE7TIkjQTCI6V23HAVvS0tKGFBcXNxjXwUQeQUp+4D8A6gkQMug2IrqjsXMxeCOAWgFiEH4HEsODjY8Fq/NYAgRSXiqEmFHdF1T9V0tQ1CXOIUaAxFK1ffKpZ6u8JH+vu3/UqFExTHhMkLBc3o2qygazvGe63YndHV0XEDAKQgWtBu5RskLghYG8aXlLnzGrKv6wwD3ls8bGL4iyQKSESH0SjcPTZufPnDsjZ0mDx0KkCUHjqs/qUJ9rXQFCCSfjUYBcgkh9Ht9zlXn58X1Mnb3kbkG0DESxdd+nxPiF02blZ+pwfk3YIGDQmRcOCmuVtHDCLP8W2CaGMy0tLZC5sA7i5tpNh1GvSl+P088eRKiOl2Fg+3z3VCUMj2FaXl5SD0fX14goE0SNPqQJuMnhiN02ZdbiAbYTFtVNkkzoRIIW587Jz7Rz/LFjXDqTQK6afivY5BvnuScck05hWt7ia0iIwoDwsNqpgg7VqR67wcA9WoBowooAZti9IYIhpbynqqrytLp/fPDIMTMGv+R5puRr1B+zeppWw4yHA++jylwQeH+ePLSNgercIITuZ1942THjnDp1rlpi1Ba4IuZfHj8ug41f1Nn/wvH71QwF6LQOVL10YHA5WC72s7zCX1VxhmnKixlyCpirg/OIegvDeH6Se8GPQn4mpjlgbm62YOCHDBTWXi/RrKbUg8mds0TVQLYKc1kCyeSR82bmqNndcYipgTQOzPyXA1//u9s3n+7sLJlvZ8bbFVXyFr2E0YQXIocwxJOj3O6L7ne7Dze3G0H4Zp57ctCQ+QUzc1RKCCstxNQ5+ZfUJnIm+eH86eNfrneAijidvfRFCIxULyVIZaV/vXZ/p/hfHpOdnOi0aXlLL56bm/3W0ff4msByREqqJ0B6nnbOnWomprYtYVVl/jzPPVHVJw6gliv/nOBe9Eisw/ESEfoRkOSIiVH1WIIuxwLMzc1WZUqzlE6HgNMJ6HmZ6HJ+GfDPUMdOmbW4PxM9dlQwYNK8mTneRppfXHMdXLnXnLB8+fKKmvcfA/C4tUK0M2CNxg6BWQCBzj45plt+VH5qzLXLGAG6qu4uIljLFwbeBbNVJ4ZUasQ6ClYQXVTT5tt5ct+W47sXJMbX9sd819xjhUcti90Td1ey/xa1LKhpnT5+zuKm1MxRS5ldtS8EhyxpMcm94IdCiGcJZKVml8wr5k3PXtxYe2KlrqrOtR+biON1PdY+LUA0YaOS/bMY2Fbzo7t76uwlw6Lt4zUPVb4E5ppkTHzZWLfbSig0adKCLiD6ec37TzIokEC4VoDECnH10cxs/OLxOTQmzV6grBQ/rd6Nj/Km5zwbbCyLZ0z8BOCn1LbqNx7iBrvXoSwjxFyzTILp9yNoOkhi6uSIiX2GiE61jmF+dp5//x+Cn4Wt6nMWMY5XlBVtlNt9TMYzLUA0YUOYsqpKVt3K4EM1FoSHqvUKzYGezJ2z9MCxf/m1eo7msmDBlH1M2BxYbnV1dE1Rm47EmGvJMiQBsgrrmGX1zU904RT3vB9b20adUpwmVC3cYzDgqGNS5tfsjIclb6rdVsWrgiBIDM2dk39Dbt7SUQ5H3CsgsoppE/PDS9wTgmaBZyI3AZbOh4Gt5d9iuI0kQrmWDqdawCWBqPDkmK5f5s7Jn5ftzrcKbGkBogkri2ZM+ohAOdYLot7UOf6hZnWkbg5C4jF/6iEdBpiP6i6YapYxRu3yZft8d87HpumvFRCGI1YpU5X9ubqSH7PfmskcBxPXphCUKk2gDZRPzNHt4OkVSVA+iFRR65UgVAsr5gf+699vmWqDHmv5oAQGiu+Wdtsf0Gc0St70nDcAGhyYVVb3Q91ANCUhhnYo/ZAWIJqwk5ebfT+juno7Ed0wdfYSVRi6STDwDEssqPtnwgy6JLCLyZV1zblXp7ndykx5ffVrVv4hWFitwK1xNKMbp8xa0k8JRGtshI1qJoN6gzZqdRJU3/mr4esU9OM6gi1ogmkGagtVMfM//Caflzc9Z9SjbnfIMhKshE5Ar0O4NtfRNc/O+JQCeW5u9kD2SyeYnwjobNSMhJif0VYYTUTgg+V3IjHhX9YPTdDSKe78ekWJgkEsn8ybMd7SD4SbhTMm78ydk/8JiH6inuRnO7reiYBvB/nXBdpJ5udEdS3aoYKo1kLCDZhvFUfMfW91Et2qCIghUMrkyfO7NSho6kCgWtM0QwZd9hDzGIAer56R0UUQZk/YRr4O0HYAy6s7oylT5ix5e/708baKcM29d7z6/konzF50b6xwbCDgR8pKpWcgmogwb960PYBpeZUSqLOIoXqep22JhKqjW8ts61/mT+bmTqqtgSIlB/QgDtR4dFr40aAA+ZPbvZeYq5c2hESjS+zcYGNQMzNlxq059zdHvqNjvF6Ph/3m/zEhu7p7GAYZa5qiY8qbnrMCjDWB1wbEw5NnLbkQTUApfpXOJfBaCxBNxJibO+FFBgrUNgGXhrO2TEthriNAiCyFINNRN3nFgpnj3wGzFdsTULAq68o89/gPG+vXlDxTubxWd0uZ0/Ly81XMyTGN3G6RO2fJOEHkqfPufUuX5oQsEDU3N/vB2uUh8EPROV4JZtufa8Ve/11gro7BIXRyCHp2vHvxyQ21VRaXmlic46k16eoljCailH/DEzv1JCcIVryMXZhE6tTZ+d3rvkdCfjE3d0I95WVz+NrcX3YqdTusbqLAeybLp+uPg58j0Ng6rxucfQSYP3P8P6fl5U8hYKF6TaDsTj351tw5+S8C+JyJehHz1dbyqQYVlzN3eo4laO1QWeW/K85hXGbpZIiunpa3ZNrc3PG2dBqLF088NGn2gl85KGab5ZJPdEa8wyhOdruvqltrSHnUnuzo9lcQfjFt9tInJHgVsblPCHELiG6rGbd2JNNEFvVUNaW8NaDAswsBo4WgB+v+gQ1r+h4OlOKRwdVBdtU3w64F/oP1dBBSiueOfV3f+/R45ubmLJKMyYGZSM2N/lsQTVf+MXWFB5gfO/D1v0cEHLPsoJzQANx59B1x3+Q5i4faPV5F5RLz72vfICRfHtPlGMe/k047dwgIlt8LCYw0BL0kDMfrIDHp6NB5uV7CaCKOeipLkBUFG01wHa9UYn6uIb+I7z7f+SqDLUWo+v+7z3c2EDNSn3nTsxeyKqPJvP6o49oxQXFbpJTX503Pub2Oi7ht8qbnPK9MuM3Xh4wvZrAVdVzdhxg7dXZ+bST0/BnZPsC8IbCEOwbmI2CeNc+/P1svYTQtomKvf0BF4iErqnW5292o78O86dmLxrrdf1HbpqXDrM9//fszuwB/bPRcSn3ZCB/79y8+BVihtr8GQpo1rWPeff3BU/r2XRPsGJUPZMKERaeqa4w72NlsKD9IY9TE0Fw/Zcq8HujsuNAg0YtNfAeH2FETzxKSPf79aXE1qoblwMG6+z58Z8voU/r2nRB4XfHtl8foUL7y75/cBbAEd8WXx+6zxle1f8JYwB14ra7v2PFPeHHUqFFnqdmIQfI8JnSGic+5vOKlaiW5RqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBqNRqPRaDQajUaj0Wg0Go1Go9FoNBpEBf8PBJIjuBoenPkAAAAASUVORK5CYII="><h1><span>HulkOS 组网模拟器</span><small class="brand-version">v1.0.0</small></h1></div><div class="header-actions"><select id="language" aria-label="界面语言"><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="en">English</option></select><a class="version-link" id="versionLink" href="#version" aria-label="查看 v1.0.0 版本说明"><span>版本说明</span></a></div></div></header>
+<header><div class="header-inner"><div class="brand"><img alt="Micas Networks" src="data:image/png;base64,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"><h1><span>HulkOS 组网模拟器</span><small class="brand-version">v1.0.1</small></h1></div><div class="header-actions"><select id="language" aria-label="界面语言"><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="en">English</option></select><a class="version-link" id="versionLink" href="#version" aria-label="查看 v1.0.1 版本说明"><span>版本说明</span></a></div></div></header>
 <main id="simulatorPage">
 <section class="panel"><div class="pad topology-head">
 <div class="section-heading"><h2>实验拓扑</h2><details class="action-menu"><summary>拓扑文件</summary><div class="menu-body"><button id="importTopology">导入拓扑</button><button id="exportTopology">导出当前拓扑</button></div></details></div>
@@ -99,7 +100,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
 <p class="lab-status" id="labStatus" role="status" hidden></p>
 
 <div id="topologyGuide" class="topology-guide" hidden></div>
-<div class="board" id="board"><canvas id="wires" aria-hidden="true"></canvas><div id="portAnnotations" class="port-annotations"></div><div class="drop-guide" id="dropGuide" role="status" hidden></div><div id="deviceCableMenu" class="device-cable-menu" hidden><button id="beginCable">增加连线</button><div id="cableControls" class="row" hidden>
+<div class="board" id="board"><canvas id="wires" aria-hidden="true"></canvas><div id="portAnnotations" class="port-annotations"></div><div class="drop-guide" id="dropGuide" role="status" hidden></div><div id="deviceCableMenu" class="device-cable-menu" hidden><button id="beginCable">增加连线</button><button id="removeTopologyDevice" type="button">删除设备</button><div id="cableControls" class="row" hidden>
 <label for="sourcePort" id="sourceLabel"></label><select id="sourcePort" aria-label="源端口"></select>
 <button id="cableHandle" type="button">拖动连线</button><button id="cancelCable" type="button">取消</button>
 </div></div></div>
@@ -108,14 +109,14 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
 <div class="links" id="linkTable"><table><thead><tr><th scope="col">源设备</th><th scope="col">源端口</th><th scope="col">目标设备</th><th scope="col">目标端口</th><th scope="col">链路 / 协议</th><th scope="col">操作</th></tr></thead><tbody id="links"></tbody></table></div><p class="muted link-empty" id="linkEmpty">暂无连线</p></div></section>
 <div id="workspaceSplit" role="separator" aria-label="调整拓扑与控制台宽度" aria-orientation="vertical" aria-valuemin="47" aria-valuemax="75" aria-valuenow="47" tabindex="0"></div>
 <section class="panel console-panel"><div class="pad console-head"><div class="section-heading"><h2 id="selectedTitle">设备控制台</h2><div class="console-actions"><button id="expandConsole" type="button" aria-pressed="false"></button><details class="action-menu"><summary>更多操作</summary><div class="menu-body"><button id="pasteCli">粘贴多行</button><button id="clearTerm">清空终端</button><button class="danger" id="removeDevice">删除设备</button></div></details></div></div>
-<div class="workbar"><div class="work-actions"><button id="checkInterfaces">接口状态</button><button id="checkConfig">查看配置</button></div><details class="action-menu" id="tools"><summary>配置文件</summary><div class="menu-body"><div class="menu-group"><span>通用配置 · config.text</span><button id="importConfig">导入</button><button id="exportConfig">导出</button></div><div class="menu-group"><span>VSU 配置 · config-vsu.text</span><button id="importVsu">导入</button><button id="exportVsu">导出</button></div></div></details></div>
+<div class="workbar"><div class="work-actions"><button id="checkInterfaces">接口状态</button><button id="checkConfig">查看配置</button></div><details class="action-menu" id="tools"><summary>配置文件</summary><div class="menu-body"><div class="menu-group"><span>通用配置 · config.text</span><button id="importConfig">导入</button><button id="exportConfig">导出</button></div><div class="menu-group" id="vsuConfigFiles"><span>VSU 配置 · config-vsu.text</span><button id="importVsu">导入</button><button id="exportVsu">导出</button></div></div></details></div>
 <div id="hostFields" class="row details hidden"><input id="hostIp" placeholder="IP 地址" aria-label="IP 地址"><input id="hostPrefix" type="number" min="0" max="32" aria-label="前缀长度" placeholder="前缀长度"><input id="hostGateway" aria-label="网关" placeholder="默认网关"><button id="setHost">应用 IP</button></div><div class="notice" id="notice" role="status"></div></div><div class="terminal" id="console" tabindex="0" role="region" aria-label="串口终端"><pre id="terminal" aria-label="终端输出"></pre><form class="cli" id="cli"><label id="prompt" for="command"></label><input id="command" autocomplete="off" spellcheck="false" aria-label="CLI 命令，按 Enter 执行"><span id="commandDraft" class="command-draft"></span></form></div></section>
 <section class="panel pad full"><details><summary>操作与验证范围</summary><p class="muted">拖动设备可调整位置。点击线身或端口标签可定位连线，点击空白处或按 Esc 可取消高亮。拖动中间分隔条可扩大拓扑区，双击恢复默认宽度。CLI 支持 ↑ / ↓ 历史、Tab 补全和按字母排序的 ? 帮助。绿色端口表示链路及 line protocol 均 UP。交换机端口速率不匹配时，连线显示红色，链路状态为 Down。</p><p class="muted">终端运行拓扑和配置规则。本实验的协议状态即时计算，实机的协商时间、ASIC 特性和性能需另行测试。配置导入会检查语法并覆盖对应配置，失败时保留原配置。导出从全局配置模式开始粘贴。</p><div id="coverage" class="muted"></div></details></section>
 </main>
 <main class="version-page" id="versionPage" hidden aria-labelledby="versionTitle">
  <article class="panel version-content">
   <a class="version-back" href="#simulator">← 返回模拟器</a>
-  <h2 id="versionTitle" tabindex="-1">版本说明 <span class="version-label">v1.0.0</span></h2>
+  <h2 id="versionTitle" tabindex="-1">版本说明 <span class="version-label">v1.0.1</span></h2>
 
   <section aria-labelledby="backgroundTitle">
    <h3 id="backgroundTitle">使用背景</h3>
@@ -126,9 +127,11 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
    <h3 id="changesTitle">本轮更新</h3>
    <ul>
     <li><strong>拓扑与演示。</strong> 十个预置场景加入协议说明和图内标注。范围框标出 VSU、VXLAN、MSTP、LACP 等场景涉及的设备或端口，VXLAN 标注两端 VTEP，聚合圈归并 LAG 和 Peer-Link 成员。拖线时源端口浮层自动隐藏，目标设备按可连接性高亮。点击线身、端口标签或连线表可联动定位。双栏分隔条支持拖动和双击复位，拓扑栏以默认宽度为下限。</li>
-    <li><strong>CLI 与诊断。</strong> 问号帮助按字母顺序逐行显示，接口候选按型号筛选，方向键可调出完整历史命令。四款交换机统一用 <code>interface range</code> 批量配置。补充聚合口、VSU、系统状态、检查点和诊断命令，收集结果可下载为模拟诊断报告。聚合组拒绝不同类型的成员，初始保持 Down 时不打印状态变化日志。</li>
+    <li><strong>CLI 与诊断。</strong> 问号帮助按字母顺序逐行显示，接口候选按型号筛选，方向键可调出完整历史命令。交换机统一用 <code>interface range</code> 批量配置。补充聚合口、VSU、系统状态、检查点和诊断命令，收集结果可下载为模拟诊断报告。聚合组拒绝不同类型的成员，初始保持 Down 时不打印状态变化日志。</li>
     <li><strong>协议场景与表项。</strong> 静态 VXLAN 补齐 VTEP 源接口和对端路由，并新增「OSPF + iBGP · Loopback 建邻」预置。应用预置后，服务器会运行模拟探测以学习适用的 ARP 和 MAC 表项。支持 <code>display vxlan mac-addr-table</code>、按 VNI 查询 MAC，以及查询 BGP EVPN 同步的远端 MAC。</li>
    </ul>
+   <p id="commonCliNotes">新增的 S6520、S6920 和三款 S6940 沿用 S6510 的通用 CLI 操作。已验证接口批量配置、关停与恢复、检查点、配置回读和诊断收集，并检查了 VLAN、LLDP、STP、LACP、OSPF、BGP、VXLAN、MLAG、ARP 和 MAC 的常用查询。</p>
+   <p id="deviceExpansionNotes">可手动添加 1G、10G、100G、400G 和 2x400G 服务器。2x400G 提供两个独立速率检查的 400G 端口，服务器 IP 优先走 eth0，eth0 不可用时走 eth1。S6940-64QC2X、S6940-128QC2X 和 S6940-64OC2X 仅支持独立运行。这三款支持部分 VXLAN 和无损网络 CLI 配置与查询。计数器为模拟值，交换芯片的报文行为和性能需在实机验证。</p>
   </section>
 
   <section aria-labelledby="usageTitle">
@@ -137,7 +140,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
     <li><strong>搭建拓扑。</strong> 从菜单选择预置实验并点击「应用拓扑」，也可应用空白实验后添加设备。</li>
     <li><strong>连接端口。</strong> 点击源设备，选择「增加连线」和源端口，再拖到目标设备。拖动时，绿色表示有速率匹配的可用端口，橙色表示可接线但速率不匹配。完成速率不匹配的连线后，链路以红色显示。悬停在不可连接的设备上可查看原因。</li>
     <li><strong>配置与验证。</strong> 点击设备打开右侧 CLI，按 Enter 执行、Tab 补全、<code>?</code> 查看提示。用 <code>display</code> 和 <code>ping</code> 查看模拟状态与连通性。也可在服务器上用 <code>arp -a</code> 查看 ARP。</li>
-    <li><strong>保存或导入配置。</strong> 在「配置文件」菜单操作 <code>config.text</code> 和 <code>config-vsu.text</code>。导入成功会覆盖对应配置并模拟重启。</li>
+    <li><strong>保存或导入配置。</strong> 在「配置文件」菜单导入或导出 <code>config.text</code>。支持 VSU 的型号还可操作 <code>config-vsu.text</code>。导入成功会覆盖对应配置并模拟重启。</li>
     <li><strong>定位连线。</strong> 点击图上的线身或端口标签可定位并高亮「当前端口连线」表中的对应行。点击表中的连线可高亮图上的整条线和两端端口。点击空白处或按 Esc 可取消高亮。</li>
     <li><strong>保存或恢复拓扑。</strong> 在「拓扑文件」菜单导出当前拓扑或导入拓扑文件。导入成功后，设备会模拟重启，已 Up 的接口会在各自的设备 CLI 中打印对应的 syslog。</li>
    </ol>
@@ -148,7 +151,9 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
    <ul class="version-products">
     <li><code>M2-S6000-48GT4X-FA</code></li><li><code>M2-S6510-48V8C-FA</code></li>
     <li><code>M2-S6510-48X8C-FA</code></li><li><code>M2-S6510-32C-FA</code></li>
-    <li>通用服务器</li>
+    <li><code>M2-S6520-24DC8QC-FA</code></li><li><code>M2-S6920-32QC2X-FA</code></li>
+    <li><code>M2-S6940-64QC2X-FA</code></li><li><code>M2-S6940-128QC2X-FA</code></li>
+    <li><code>M2-S6940-64OC2X-FA</code></li><li>1G / 10G / 100G / 400G / 2x400G</li>
    </ul>
    <p>10 个预置实验覆盖 VLAN 与 LLDP、LACP、MSTP、OSPF、BGP、OSPF + iBGP、静态 VXLAN、BGP EVPN、MLAG 和 VSU。</p>
   </section>
@@ -174,6 +179,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
    <label><input type="radio" name="deviceType" value="server"><img id="pickerServerIcon" alt=""><span>通用服务器</span></label>
   </fieldset>
   <div id="modelField" class="device-model"><label for="model">交换机型号</label><select id="model"></select></div>
+  <div id="serverTypeField" class="device-model" hidden><label for="serverType">服务器速率</label><select id="serverType"></select></div>
   <p id="devicePickerError" class="device-picker-error" role="status" hidden></p>
  </div>
  <div class="device-picker-footer"><button type="button" id="cancelDevicePicker">取消</button><button id="commitDevice" class="primary" type="submit">添加设备</button></div>
@@ -184,6 +190,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ '服务器速率':['Server speed','サーバー速度'],
  "本轮更新":["Recent updates", "今回の更新"],
  '调整拓扑与控制台宽度':['Resize topology and console','トポロジーとコンソールの幅を調整'],
  '选择连线':['Select link','リンクを選択'],
@@ -201,7 +208,7 @@ const translations={
 
  'HulkOS 组网模拟器':['HulkOS Network Simulator','HulkOS ネットワークシミュレーター'],
  '界面语言':['Interface language','表示言語'],'版本说明':['Version notes','バージョン情報'],
- '查看 v1.0.0 版本说明':['View v1.0.0 version notes','v1.0.0 のバージョン情報を見る'],
+ '查看 v1.0.1 版本说明':['View v1.0.1 version notes','v1.0.1 のバージョン情報を見る'],
  '← 返回模拟器':['← Back to simulator','← シミュレーターに戻る'],
  '实验拓扑':['Lab topology','ラボのトポロジー'],'实验场景':['Lab scenario','ラボシナリオ'],'应用拓扑':['Apply topology','トポロジーを適用'],
  '＋ 添加设备':['＋ Add device','＋ デバイスを追加'],'添加设备':['Add device','デバイスを追加'],
@@ -220,6 +227,8 @@ const translations={
  '导入':['Import','インポート'],'导出':['Export','エクスポート'],'更多操作':['More actions','その他の操作'],
  '粘贴多行':['Paste multiple lines','複数行を貼り付け'],'执行多行 CLI':['Run multiple CLI commands','CLI コマンドをまとめて実行'],
  '执行':['Run','実行'],'多行 CLI':['Multiline CLI','複数行 CLI'],'清空终端':['Clear console','コンソールをクリア'],
+ '确认删除 {device} 及其所有连线？':['Delete {device} and all its links?','{device} とそのすべてのリンクを削除しますか？'],
+ '设备存在受保护的互联':['This device has protected links.','このデバイスには保護されたリンクがあります。'],
  '删除设备':['Delete device','デバイスを削除'],'IP 地址':['IP address','IP アドレス'],'前缀长度':['Prefix length','プレフィックス長'],
  '默认网关':['Default gateway','デフォルトゲートウェイ'],'应用 IP':['Apply IP settings','IP 設定を適用'],'网关':['Gateway','ゲートウェイ'],
  '串口终端':['Serial console','シリアルコンソール'],'终端输出':['Console output','コンソール出力'],'CLI 命令，按 Enter 执行':['CLI command, press Enter to run','CLI コマンド（Enter で実行）'],
@@ -247,17 +256,19 @@ const translations={
 };
 const localizedSections=[
  ["#changesTitle + ul li:nth-child(1)", "<strong>Topology and presentation.</strong> All ten presets include protocol guides and diagram annotations. Scope boxes identify the devices or ports involved, VXLAN labels show both VTEP endpoints, and rings group LAG and Peer-Link members. The source port popup hides while you drag a cable. Destination highlighting shows which devices can be connected. The cable, port labels, and connection table stay in sync. Drag the divider to widen the topology or double-click to reset it. The default width is the topology pane’s minimum.", "<strong>トポロジーとデモ。</strong> 10 種類のプリセットにプロトコルの説明と図中ラベルを追加しました。枠で対象機器やポートを示し、VXLAN は両端の VTEP、LAG とピアリンクはメンバー回線を円で示します。配線のドラッグ中は接続元のポップアップを隠し、接続先候補を強調します。配線、ポートラベル、接続一覧の選択が連動します。仕切りをドラッグしてトポロジーを広げ、ダブルクリックで初期幅に戻せます。"],
- ["#changesTitle + ul li:nth-child(2)", "<strong>CLI and diagnostics.</strong> Question-mark help lists candidates alphabetically, one per line. Interface hints are filtered by model, and history recall shows the full command. All four models use <code>interface range</code> for batch configuration. Added aggregation, VSU, system status, checkpoint, and support commands, with downloadable simulated diagnostic reports. An aggregate requires matching interface types. An aggregate that starts and stays Down generates no transition log.", "<strong>CLI と診断。</strong> 「?」の候補をアルファベット順で 1 行ずつ表示します。インターフェース候補は機種ごとに絞り込み、履歴からはコマンド全体を呼び出せます。4 機種とも一括設定には <code>interface range</code> を使用します。集約ポート、VSU、システム状態、チェックポイント、診断のコマンドを追加し、シミュレーションの診断レポートをダウンロードできます。同じ種類のインターフェースのみ集約でき、初期状態のまま Down の場合は状態変化ログを出力しません。"],
+ ["#changesTitle + ul li:nth-child(2)", "<strong>CLI and diagnostics.</strong> Question-mark help lists candidates alphabetically, one per line. Interface hints are filtered by model, and history recall shows the full command. All switch models use <code>interface range</code> for batch configuration. Added aggregation, VSU, system status, checkpoint, and support commands, with downloadable simulated diagnostic reports. An aggregate requires matching interface types. An aggregate that starts and stays Down generates no transition log.", "<strong>CLI と診断。</strong> 「?」の候補をアルファベット順で 1 行ずつ表示します。インターフェース候補は機種ごとに絞り込み、履歴からはコマンド全体を呼び出せます。全機種で一括設定には <code>interface range</code> を使用します。集約ポート、VSU、システム状態、チェックポイント、診断のコマンドを追加し、シミュレーションの診断レポートをダウンロードできます。同じ種類のインターフェースのみ集約でき、初期状態のまま Down の場合は状態変化ログを出力しません。"],
  ["#changesTitle + ul li:nth-child(3)", "<strong>Protocol labs and tables.</strong> Completed the VTEP source and peer routes for static VXLAN and added an OSPF + iBGP Loopback-peering preset. Applying a preset runs simulated host probes to populate the applicable ARP and MAC tables. Query VXLAN MACs with <code>display vxlan mac-addr-table</code>, filter by VNI, or view remote MACs synchronized by BGP EVPN.", "<strong>プロトコルのラボとテーブル。</strong> 静的 VXLAN の VTEP 送信元と対向ルートを補完し、OSPF + iBGP のループバックピアリングを追加しました。プリセット適用時にサーバー間の疎通をシミュレートし、該当する ARP・MAC エントリーを学習します。<code>display vxlan mac-addr-table</code>、VNI 指定、BGP EVPN で同期したリモート MAC の照会に対応します。"],
 
  ['#backgroundTitle + p','Build small topologies, practice the HulkOS CLI, and observe simulated link and protocol changes in one offline HTML file. The tool supports Micas presales demos, customer training, onboarding, and preliminary configuration checks.','Micas のプリセールスデモ、お客様向けトレーニング、新任者の学習に使えます。オフライン HTML で小規模トポロジーを構築し、HulkOS CLI の操作と設定変更によるリンク・プロトコル状態の変化を確認できます。'],
  ['#usageTitle + ol li:nth-child(1)','<strong>Build a topology.</strong> Select a preset and click Apply topology, or apply an empty lab and add devices.','<strong>トポロジーを構築。</strong> プリセットを選び、「トポロジーを適用」をクリックします。空のラボを適用してデバイスを追加することもできます。'],
  ['#usageTitle + ol li:nth-child(2)','<strong>Connect ports.</strong> Click the source device, select Add link and a source port, then drag the cable to the destination device. While dragging, green marks devices with a free port at a matching speed. Orange marks devices you can connect at a mismatched speed, which results in a red link. Hover over an unavailable target to see why it cannot be connected.','<strong>ポートを接続。</strong> 接続元デバイスをクリックして「リンクを追加」と接続元ポートを選び、接続先にドラッグします。ドラッグ中、速度が一致する空きポートがあるデバイスは緑、速度が一致しなくても配線できるデバイスはオレンジで表示されます。速度が一致しないまま配線すると、リンクは赤で表示されます。接続できないデバイスにカーソルを合わせると、理由が表示されます。'],
  ['#usageTitle + ol li:nth-child(3)','<strong>Configure and verify.</strong> Click a device to open its CLI. Use Enter to run, Tab to complete, and <code>?</code> for help. Check state and reachability with <code>display</code> and <code>ping</code>. Use <code>arp -a</code> on a server to check its ARP table.','<strong>設定して確認。</strong> デバイスをクリックして CLI を開きます。Enter で実行、Tab で補完、<code>?</code> でヘルプを表示します。<code>display</code> と <code>ping</code> で状態と疎通を確認できます。サーバーの ARP テーブルは <code>arp -a</code> で確認できます。'],
- ['#usageTitle + ol li:nth-child(4)','<strong>Export or import configurations.</strong> Use the Configuration files menu for <code>config.text</code> and <code>config-vsu.text</code>. A successful import replaces the corresponding configuration and simulates a restart.','<strong>設定を入出力。</strong> 「設定ファイル」メニューで <code>config.text</code> と <code>config-vsu.text</code> を操作します。インポートに成功すると、該当する設定が置き換わり、再起動がシミュレートされます。'],
+ ['#usageTitle + ol li:nth-child(4)','<strong>Export or import configurations.</strong> Use the Configuration files menu to import or export <code>config.text</code>. Models with VSU support also offer <code>config-vsu.text</code>. A successful import replaces the corresponding configuration and simulates a restart.','<strong>設定を入出力。</strong> 「設定ファイル」メニューから <code>config.text</code> をインポート・エクスポートできます。VSU 対応機種では <code>config-vsu.text</code> も利用できます。インポートに成功すると、該当する設定が置き換わり、再起動がシミュレートされます。'],
  ['#usageTitle + ol li:nth-child(5)','<strong>Locate a link.</strong> Click a cable or port label in the diagram to scroll to and highlight its row in the Current port connections table. Select a link in the table to highlight the cable and both endpoints in the diagram. Click a blank area or press Esc to clear the highlight.','<strong>リンクの位置を確認。</strong> 図の配線またはポートラベルをクリックすると、「現在のポート接続」一覧の該当行に移動し、強調表示します。一覧でリンクを選ぶと、図の接続線と両端のポートが強調表示されます。空白部分のクリックまたは Esc で強調表示を解除できます。'],
  ['#usageTitle + ol li:nth-child(6)','<strong>Save or restore a topology.</strong> Use the Topology files menu to export the current topology or import a topology file. After a successful import, devices simulate a restart and their CLIs show syslog messages for interfaces that come up.','<strong>トポロジーを保存・復元。</strong> 「トポロジーファイル」メニューから現在のトポロジーをエクスポートしたり、ファイルをインポートしたりできます。インポートに成功すると、各デバイスの再起動がシミュレートされ、Up になったインターフェースの syslog が各デバイスの CLI に表示されます。'],
  ['#productsTitle ~ p','Ten preset labs cover VLAN and LLDP, LACP, MSTP, OSPF, BGP, OSPF + iBGP, static VXLAN, BGP EVPN, MLAG, and VSU.','10 種類のプリセットで VLAN と LLDP、LACP、MSTP、OSPF、BGP、静的 VXLAN、BGP EVPN、MLAG、VSU を確認できます。'],
+ ['#commonCliNotes','The new S6520, S6920, and three S6940 models use the same common CLI workflow as the S6510. Simulator checks covered interface range configuration, link shutdown and recovery, checkpoints, configuration round-trips, and diagnostics, plus common VLAN, LLDP, STP, LACP, OSPF, BGP, VXLAN, MLAG, ARP, and MAC queries.','追加した S6520、S6920、S6940 の 3 機種は、S6510 と同じ共通 CLI 操作に対応しています。インターフェースの一括設定、リンクの停止と復旧、チェックポイント、設定の再読み込み、診断情報の収集に加え、VLAN、LLDP、STP、LACP、OSPF、BGP、VXLAN、MLAG、ARP、MAC の主な表示コマンドをシミュレーターで確認しました。'],
+ ['#deviceExpansionNotes','Add 1G, 10G, 100G, 400G, or 2x400G servers manually. Each 2x400G port is checked independently at 400G. The host IP uses eth0 when available and falls back to eth1. The S6940-64QC2X, S6940-128QC2X, and S6940-64OC2X operate in standalone mode only. These models support selected VXLAN and lossless-network CLI configuration and display commands. Counters are simulated. Verify switch-chip packet behavior and performance on physical equipment.','1G、10G、100G、400G、2x400G のサーバーを手動で追加できます。2x400G の各ポートは 400G として個別に速度を確認します。サーバーの IP 通信では eth0 を優先し、利用できない場合は eth1 を使用します。S6940-64QC2X、S6940-128QC2X、S6940-64OC2X はスタンドアロン構成のみに対応します。これらの機種は VXLAN とロスレスネットワークの一部の設定・表示コマンドに対応しています。カウンターは模擬値です。スイッチ ASIC のパケット処理と性能は実機で確認してください。'],
  ['#limitsTitle + ul li:nth-child(1)','Up to four switches and four servers. Switch layers are computed from the shortest path to a server. New links can form at most two switch layers. Servers support IPv4 address, prefix length and default gateway, and cannot connect directly to each other.','スイッチとサーバーは各 4 台まで。サーバーへの最短経路で階層を計算し、新規接続で構成できるスイッチは 2 階層までです。サーバーは IPv4 アドレス、プレフィックス長、デフォルトゲートウェイに対応し、サーバー同士は直接接続できません。'],
  ['#limitsTitle + ul li:nth-child(2)','The browser computes protocol state from topology and configuration. Routing simulation covers IPv4. Support reports and hardware readings contain simulated data. Full CLI coverage, complex policies, hardware performance, and packet-level forwarding require verification on physical equipment.','ブラウザーがトポロジーと設定からプロトコル状態を計算します。ルーティングのシミュレーションは IPv4 に対応します。診断レポートとハードウェアの測定値は模擬データです。CLI の全機能、複雑なポリシー、ハードウェア性能、パケット単位の転送は実機で確認してください。'],
  ['#limitsTitle + ul li:nth-child(3)','Configuration export and re-import have been verified in the simulator. Before using the exported commands on hardware, verify them on the matching model and software version.','設定のエクスポートと再インポートはシミュレーターで確認済みです。エクスポートしたコマンドを実機で使用する前に、該当機種とソフトウェアバージョンで確認してください。'],
@@ -269,7 +280,7 @@ const scenarioJa={vlan:'VLAN · アクセス / トランク / LLDP',lacp:'LACP �
 let language='zh-CN',activeScenario='vlan';
 function t(text){return language==='zh-CN'?text:translations[text]?.[language==='en'?0:1]??text}
 const scenarioLabel=key=>language==='ja'?scenarioJa[key]:language==='en'?(scenarioTerminalNames[key]||'Empty lab'):scenarioNames[key];
-const GE='GigabitEthernet',TE='TenGigabitEthernet',TF='TFGigabitEthernet',HE='HundredGigabitEthernet',AG='AggregatePort';
+const GE='GigabitEthernet',TE='TenGigabitEthernet',TF='TFGigabitEthernet',HE='HundredGigabitEthernet',TH='THGigabitEthernet',FH='FHGigabitEthernet',EH='EHGigabitEthernet',AG='AggregatePort';
 const deviceIcons={
  access:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZ4AAAGeCAYAAACkfGcPAAAACXBIWXMAAGunAABrpwHCCSECAAAcWklEQVR4nO3dX4tUZ74v8GcOcS5MZnoSBKfBcubgjRMxyQ4JxpzA6I0KO3CaA3rXTDbmfkffgO0b0Ox7hQzeKezdG2aDeqMDmZhgkBgx8aYhY3noESRuE/UiHvDwW64yrVXdXVVdtWr9+Xyg0dQqu6tqddZ3Pc/ze57nF48fP04AUJT/4ZMGoEiCB4BCCR4ACvVCmT7u1qn5XSml3+dfYVfXkwBYzXf5V7gYf2/Pzny3yr8pzMSKC1qn5n+TUprJw+WNlNLrXU8CYFTu5SGUfbVnZ76a1CdbaPAsCZv4+t9dTwCgKH9PKc2nlD4uujVUSPC0Ts1H19lcHjhTXU8AYJL+Gtfo9uzMxSJew1iDZ0ng/KnrIABlE62gj9qzM/PjfF1jCZ68S+2jlNKRroMAlN1f8wAayzjQyIMnr0z7JKX0u66DAFTJ0fbszNyoX+/Igidv5cQL/NeugwBU1dWU0gejbP2MJHjysZx5JdEAtXQv73r7ZBRvbs3B0zo1/0ZeF65aDaDe/q09O/PRWt/hmpbMaZ2anxE6AI3xr61T82tu9QwdPK1T8x+klP5D6AA0yp/WGj5DdbXllWsXug4A0BR/bs/OfDDMex24xZOP6Yx1chEApRctn4+HeZEDtXjykumvzNEBIPcvg1a7DdrimRc6ACzxcd4T1re+g6d1aj4mh/6x6wAATTaVr1Yz2uDJ08y6awD08nreOOlLvy2eoQaQAGiMI/12ua0aPPl8HV1sAKymr0ZKPy2eka9MCkAt/TFf0WZFKwZP3tpRxQZAv1Zt9awYPFo7AAzod/nqNstaNni0dgAY0oqNlmWDJzb+6XoEAFb3x3yftp56Bk/+D1SyATCsZfft6Rk8KaVVqxIAYAXL5kjPRUJbp+a/quM21pteWp+2vTyVtr0ylTa9uD61XlqfPR7//at167qeDxBuPXiYbt1/mP29ff9h9t+X/nEntZc8Tk//1J6d+er5Ay88/0C+AnUtQufXv1yX9ram077WdNr52w3PhMuPjx6l69/fy/5+9uZi9osE0EvcsMb1JOzfsjn789BrT57YCaFLt++kc+3F9MNPj3p8h8bale9o8Iyu4MmfWFlLw2ZPa/ppyMQvxvW7957+6ZcDGFZcZyKM4oZ258YNWRh1Aul8ezGdbS+mMws3fb5P8qRrXk+v4BloeeuyiG60A1s2pw//sCVr2UTYxImPO5D4AhiVuHGNFk58dcQNb3bTu/nJTe/Rt7enE98uZF8NvtHt2ZDpGuNpnZq/WKWKtrjzOPz61nRw65bsvz+/fSedXrjpbgOYiE6vS9wEv/ryVHYT3PAA+p/t2Znvlj7QK3i+q8rE0TixETrRwonAOXb1xjN3IACTFN1wcY16Z+OGLICOXL7WxJvi3e3ZmYtLH+gVPN1lbiUTVWjH3n0zu5v45u69NHf5msABSitaQHNvb8+qaeMm+dBnV5pUDXeoPTvzzDjPM/N4Bt2+dBKilXP2n3dnpdBHv7yW9v7lgtABSi3GmXf++/l0/OsbWevn/Pu7nxYjNMBvnn+LzxcXdD2hLKLf9Pi7b2aDdtHKOXjxC/XzQKXEcECE0IldO7Jem6wr7rMrdT+JXUvnLLdyQalE6JzZ814WOtE/Gq0coQNUUcwfjGtYXMui1XPu/d1P5wjVVPWCJ8ZzPv8/e7LxnLgzaMDdAVBzUd0W17LoeotrW9xY1zx8nlHq4InQiRMSPrz4hRJpoFai6y0CqGnhU9rgWRo6+89/ahIoUEtxQ9208Cll8MQHHwNvMT/n4IUvnq6pBlBHTQufUgbPyV07no7pKJUGmiDCJ6aIxLVv7q3ttX7HvdZqm6iYZBV17jHoZkwHaJJYVieCJ6rdYtpI/HcdlarFEzXtseZaZ/kbgKaJnp4InSNvbc/GuuuoNMGTjev8rzez9YxicihAU8U1MK6FMdZdR6UJnlhIL9YxOvS3K/bKARotJshHr0821v361tp9FKUInmhORhfbeXvnAGRifCeGHWJ9yk35Nv11UYrg6VRwHPnyWtcxgKaKVk9MKzn8Wr1aPRMPnigo6FSxWX8N4GcxnaSzpludWj0TD57ov+zs0AfAs459/aTCt06tnokGT4ztRGsntqpWUADQLXqC6tbqmWjwREFBygfRAOitM5n+QE02j5to8OzbPJ1VshnbAVhejPXcevCwNruWTix4Yg/yqNY4q3waYFUnv13I5jrWYTWDiQZPyvciB2BlnZv0OrR6JhY8nW42RQUAq4shiVjDLaagVN1EgieaitHNZssDgP7FNTOW0an6fj0T2Rahk9iCh6aJm664cLSeK4uNzQ51O7OaS/+4k1UDxzW0yr8vEwme+B8v5f+zQd3F3Wmst5XNw3hx+XkYUbU0d/maAGJZnZv1uIERPAOKu73PtXZogAicWJ0jupZXE6F0YteOp9sgw/NiTDxuUKo+zjORMZ5YraBt7g41Fq2c2Ds/NvPqJ3SWipZRBBb0EkUGVR/jmVhVW6Q21FEndN5Zw11ptJKqfnFhPK7fvfd0uKKqCg+eThNRi4c66oTOWi8M0UrS6qGXOkxBmVyLR/BQMzHgO4rQ6ajL8iiMR5UXDC3N1tdQZaMOnZQXG9RheRRGK0qqQ2uFCsmyEzywRp3QGbSIoB9aPdSR4IE1GGfohG0VH0SGXgQPDGncoZPynwF1I3hgCEWETsqr26BuBA8MqKjQgboSPDAAoQNrJ3igT0IHRmMii4RC1ZQ1dGIS4b7W9EiX14mZ8bHbpUnejIvggVXEXJpj77658pMmINZzO/Ta1rH84Fjc9PjXN9Kxqze6jsFaCR5YQVlDJ17TuCeXRqhFSyr2CIJRMsYDyyhr6MRCu0WtaBC7XVZ5TTDKSfBAD2UNnTSBZXSsks2oCR54TplDJ+z8bbG7T1q2h1EzxgNLlD10Ur5qddnEWFC0jOLzG9Xri80iz7UXswKHOuxBw88ED+SqEDplFKXmJ3btGHkgxveLMaYDWzan/ec/Tde/v9f1HKpJVxsInaFFS2ccobNUzJ2Kn2Er8PoQPDSe0BnegRF2ra0kfsYBexPVhuCh0YTO2uxtTdfyZzFegofGEjprZ78ghqG4gEYSOqNRprXrxlFZF765ey+d+HYhnVm42XWM4QgeGkfo1E+ETizi+uoY5hzF94zfl1iM9eDFL7qOMzhdbTSK0Kmnube2jyV0ltrTms4WZmXtBA+NIXTqKdaSK2oZoejKU9a9doKHRhA6w7t0+06pX1+RS/rEmJYlhNZO8FB7QgfKRfBQa0Kn/qzjVj2Ch9oSOlBOgodaEjpQXoKH2hE6UG6Ch1oROlB+gofaEDpQDYKHWhA6UB2Ch8oTOlAtgodKEzpQPYKHyhI6UE2Ch0rauXGD0IGKEjxUTqwOfHL3DicOKkrwUDknd+0o1c6XwGAED5US4zrvbNzgpEGFCR4qIzb8Ovr2dicMKk7wUBnH331TFxvUgOChEqKKTRcb1IPgoRKK2lMfGD/BQyXs2zztRE1I+/7DRr5vxkfwUAnGdibnluBhxAQPAIUSPEClbXtlygmsGMFDJXx++44TRU+xhBLVIniohHPtRScKakLwUAmnF26mHx89crKgBgQPlfDDT4/SkcvXnCyoAcFDZZxZuJl9AdUmeKiUw59dET5QcYKHyonwOfqlbjeoKsFDJZ34diELIKB6BA+VFV1uB85/qtoNKkbwUGmXbt9J+89/mr65e8+JhIoQPFTe9e/vCR+oEMFDLcQ8H+ED1SB4qA3hA9UgeKgV4QPlJ3ioHeED5SZ4qCXhA+UleKgt4QPlJHioNeED5SN4qD3hU292IK0ewUMjCJ/62vbyVNM/gsoRPDSG8KmnOK9Ui+ChUeIidfDiFxYWrZHrBd9I/OB3Z80ED41z6/7DrOUjfOrhdIEbA35++062NiBrI3hopM7CosKn+uJG4vjXNwp5H3M2IBwJwUNjCZ/6OHb1xljDJ35HYu8nrZ3ReKEObwKG1QmfM3veS79apyy3yiJ8otttX2t6pCXW7fsP07n2oiKGERI8NJ7wGd6tBw/TphfXl+f13H+YbYtOuelqA91uQ/umwK4nLY76EDyQEz6DK7J1cba92PUY1SR4YAnhM5hLt++kMwWUM39e0M+hGIIHnlP28Cnb6zr82ZWxVpSdby9mk36pD8UF0EOZCw4u/eNO2tOa7np8XPpZGWBcFWVRTaaEuX4EDyyjrOETF/iigie6t/od1FdRRr90tcEKytjtFq2AIsY7YjFVM/UZB8EDqyhj+MS4yskb42tdxGB+vGclzIyDrjboQxm73eYuX8taPntb02nnxg1dxwcVM/RjQmiMIUW1GoyL4IE+lTF84jUZfKdqdLXBAMzzgbUTPDAg4QNrI3hgCMIHhid4YEjCB4YjeGANhA8MTvDAGgkfGIzggREYZ/hseqk8G63BKAgeGJFxhY/VA6gbwQMjFOFz8MLolvCPEBM81I3ggRGL5WZiLbVRiOVroG4ED4xBrKE2ivCxzQB1JHhgTNYaPvHvLdZJHQkeGKNhw8deONSZ4IExi/DZ918Xsj1u+hH77NgLhzqzLQIUoFNqHfvm7N+yOW17ZSq9+vLU0x8cLZzoVosxndhCGupM8FBZcQHf15pOr74ylTa9uD4rPc72p7l7r7QX8AgX4zY0neChcmLHzbm3t2dhs1RszvbOxg3Z18GtW9L59mI68uU1LQgoGWM8VEq0ck7s2tEVOr3saU2n8+/vzrq1gPIQPFRGhM6xd98c6OVGKyi2qhY+UB6Ch0r49S/XpaNvbx/qpQofKBfBQyV8+IctWYAMS/hAeQgeKiG62dZK+EA5CB5KL/aj6aeYoB/CByZP8FB6rRGFTofwgckSPDSS8IHJETw0lvCByRA8NJrwgeIJHhpP+ECxBA8sCZ+YqAqMl+CBnPCBYggeWCL2yBE+MF62RWBgsZnZKJVtf5pO+NgFFMZD8NC3WC/t8Otb17RmWi+xgVts3Hbs6o0eRydD+MD46GqjL7EdwZG3to88dFI+tnLota3p3Pu7S9XFpdsNxkPwsKrY8XMUi3SuJi700aIqE+EDoyd4WNWBAkKnI7asLttFXvjAaBnjqYAYzI/xlZ2/3TCyrq7Pb99J59qL6fTCzVXHMGIL6SLF+43XVibGfGB0tHhKbu7t7en0nveyi/8ox1fe2bghG7OJcZWyzdgv6woCWj4wGoKnxKKVE11P4xT73LiY9k/4wNoJnhIraqA9WlIRcvRH+MDaCJ6SinGOcZQuL6eIqrU6ET4wPMFToDJfpEa1tXSTRPjMvbW96R8DDExV2woiKKILKloDo7ww33rwMJ1ZuFmqmfoMp9NSPPzZFZ8g9EnwLCNCJ7pS4q521CLEYqZ+NjFTeW7lCR8YjK62ZYwrdJaK73/83Te7Hqd6InyOOZfQF8HTQ7RExh06HTE/Z9NLxlfqQPhAfwRPD3sLnqm/r+Cfx/gIH1id4OmhVXALREluvQgfWJnggTEQPrA8wQNjInygN8EDYyR8oJvggTETPvAswQMFED7wM8EDBYnwKdvW3jAJggcKFEslWQmcphM8ULDochM+NJnggQkQPjSZ4IEJET40leCBCYrwUXBA0wgemLAoOFBqTZMIHigB83xoEsEDJRHhc+793VYrp/YED5RIbEAYu98KH+pM8EDJRPic3LXDaaG2BA+U0DsbNyi1prYED5SUMmvqSvBASW16cX3a9sqU00PtCB4osZ0bNzg91I7ggRJT3UYdCR4ACiV4oMR++OmR00PtCB4osUu37zg91I7ggZK69eBhuv79PaeH2hE8UFJzl685NdSS4IESOt9eTOfai04NtSR4oGR+fPQoHflSa4f6EjxQMseu3ki37j90WqgtwQMlEl1sJ75dcEqoNcEDJRFVbIc+u+J0UHuCB0ogxnU+vPiFCaM0guCBCYvQ2X/+U3N2aAzBAxN25PI1oUOjCB6YoMOfXUlnFm46BTSK4IEJETo0leCBCRA6NJnggYIJHZpO8ECBhA4IHiiM0IEnBA8UQOjAzwQPjJnQgWcJHhgjoQPdBE8P1+8WO4u8bQn8WhI60Jvg6aHoi8Wl23e6HqPahA4sT/D0EOtmFXXROHljwaZfNSN0YGWCZxlx8YhQGKf4/nOXbXFcJ0IHVveCz2h5EQpxEdnbmk47N25Y9nmDiPGjaOGcbS9q6dSM0IH+CJ5VRLebJetZjdCB/ulqK6koOIgNworyuQKHoQkdGIzgKbET3453jGmpIn9WnQgdGJzgKbFjV28UclGLn3Guvdj1OCsTOjAcYzwlFxe36Hb78A9b0qsvT430xX5z914WbkJncEIHhid4KiAucE26yP3wU3FjW4OKcbcjebUjMBxdbayq6MKDsq7kEKGz//ynQgfWSPCwqtMFXmhvPXjYVb7+w6NHhVb49dIJHaX1sHaCh1XFHf43BS2cevhvV7oem/RcKqEDoyV46EtceMcZPnFx7xRSlInQgdFTXEBfYsB/718upP1bNqcDWzand0a0hFCEWVzUj319o3RLCAkdGA/Bw0CaUmEndGB8dLVRCaNqYfVD6MB4CR5YQujA+AkeKqGIcmqhA8UQPFTCuMNA6EBxBA+NJ3SgWIKHSrg+pjlEQgeKJ3iohHHM8RE6MBmCh0oY9YoGsSac0IHJMIGUSoiAiBbKr9atW/PLjdUSInTKvP0C1JkWD5Vx9ubaN6wTOjB5gofKiPXc1iL2FRI6MHmCh8qIAoNYwXpQ0UV3/OsbQgdKwhgPldJZoPTo29tXHe+JwIlN7E58u1C6la+hyQQPlRPhc669mPa2ptO2V6bStpennr6FaNFcz7daiOcA5SN4qKQImCdbNDh/UDXGeAAolOABoFCCB4BCCR4ACiV4ACiU4AGgUIIHgEIJHgAKJXgAKJTgAaBQggeAQgkeAAoleAAolOABoFCCB4BCCR4ACiV4ACiU4AGgUIIHgEIJHgAKJXgAKJTgAaBQggeAQgkeAAoleAAolOABoFCCB4BCCR4ACiV4ACiU4AGgUIIHgEIJHgAKJXgAKJTgAaBQggeAQgkeAAoleAAolOABoFCCB4BCCR4ACiV4ACiU4AGgUIIHgEIJHgAKJXgAKJTgAaBQggeAQgkeAAr1wqQ+7m2vTHU9BsDKOtfOF1+Y2OV7zSb2yo+8tb3rMQD68/tfv5jS/63mh6WrDYBCCR4ACiV4ACjUxMZ4vrl7L/3w06OuxwFY3q9/uS69+vJUevDo/y37nLKbWPDMXb6WLt2+0/U4AMvbuXFDOr3nvfTdjw+WfU7Z6WoDoFCCB6BCoqut6gQPQIV0JpBWeaii8OBpP3iY/WnlAoBmKjx4bt1/Ejx1aC4CFG3Ti+vTj4+qXRE8ka62Ww8epm0va/EADKr10vp0/ft7lf7cJhM89x+mTS+t73ocgJW9s3FDauc9R1U1keCJQbGYAKW7DaB/nbHxmIBfZRMJnk4zUXcbQP9eza+ZutqG0CkD3Lt5ehI/HqCSYtWCVPFS6jSp4Ik12qKp2PkQAVjdvs3T6Xx7sfKf1MQmkHbGeRQZAKwubtR/tW5dOit4hndm4Wb2bw9s2TyplwBQGfvza2UdFleeWPDE4FjM59kveABWFBXAnW62WxUvpU6TXqvt5LcL2SzcvS1FBgDLiWtkXbrZ0qSD5/TCzWzphw//sKXrGABPHH59a9ZD1BmiqLqJBk9Ut0X4xExcFW4A3WI4InqGooeoLia+LcKJbxeyVk8kOgDPimtjXCNP16S1k8oQPDFQFuETrR5jPQA/i2GIaO0cuXwt6yGqi1JsBNdp9cy9vd36bQB5JVvdxnY6ShE8keSH/nYlS3ZdbgApHX/3zayS7fDfrtTu0yjN1tfn2otZjfrBrVsUGgCNFgUFe1rT6eSNhVpMGH1eaYInHPrsStbldnL3Dl1uQCPF1gdH396erWd57OqNWn4EpQqe6HI7eOGLrHl5Zs97wgdolLjmndi1I3vLhz+7UquCgqVKFTwpX4fo6JfXsgVE597a3nUcoI4idOKGu1PFVvU9d1bywgrHJiaq3CJ4Ouu4RfID1FncaMd17/jXN2pXxfa8UgZPWhI2wgeou2Pvvpld6yJw6jqus1RpgycJH6Dmonvt5K4d2QT6CJ2mXONKHTzpufCJao/95z+t7YAb0ByxCWaETnSvRdn03OVrjXnvpSsu6CXCJ/o94wSde393FkAAVRXLg51/f3d2TYvrW5NCJ1UleEL0e3548Ys09ct16ew/77bCAVA50bUWS4N1Sqb3/deF2hcS9FKZ4En56gZ7/nIhfX77Tjr02tas9WOVA6AK4loV16xYnSVWaXnn38/XumR6JZUKnpSvZh3jPDHXp/XS+nR6z3tZRUj0lwKUTVybYn5OXKuixya61g5e/KLRY9WlLy5YTsz1iW1gD7+2NSs8eFqK+PWNWuxJDlRbjEVH66ZTlRsFBDFkoDiqwsGT8tZP3D3ECV0aQNEVF5smNbHvFJicGMOJwoEDWzZnJdLBDXG3Xzx+/Pjpg61T87tSShe6nlUR0aSNANq3eTpb7y0WHD17czFbhifGh9xpAKMW150Yv9nXms5WlA6dHUOjZ0bgpL+2Z2d2LX2g0i2e53VaQHNfPrnriF+ETisoxIZKl/5x5+mfKV8bDmA10ZrZ9vLUkz9fmcr+/uorU9naaikPm2jdxE1ufLG8WgVPR7Rszizpaou7kZ2/3fDkriRvDR16reufAfQtgiaq0uI6EzeybmL7V8vgeV78Qiz9pXj+zgWgHxE0cWN7/e49Xfdr0IjgeV78wnSCSJMYoFiVm8cDQLUJHgAKJXgAKJTgAaBQggeAcbr4/Pd+Pni+8vEDME7PBE97dua/fdoAjNB3z3+rXl1tV7seAYDh9BU8XU8CgGG0Z2dWHeNJvQaCAGAIPXvQBA8A49KzYK0reNqzM/HEZm4EDsAo9WzIdAVPbr7rEQAYTM8sWS54eqYUAPTpP5ebotMzeNqzM5/obgNgDXq2dtJywZNb9h8BwArurZQhKwXPXNcjALC6T5brZlsxeNqzMzGR9K9dBwBgZR+vdHTZ4Mlp9QAwiD/nDZdlrRg8+VIHWj0A9GvVBsuKwZP7oOsRAOh2dLXWTl/Bk3+To10HAOBnf19tbKfv4Ml9nH9TAOjlg5Uq2QYOnvybzXQdAICU/q3X9gfL6bfF01k89FDXAQCa7Gp7duajQd5/38GTh090uf256wAATXRvmN6wXzx+/LjrwdW0Ts1H6+f1VZ4GQH1F6OzKe8MGMlCLZ4ldy+0sB0AjfDBM6KRhgycvNhA+AM30L+3ZmWUXAV3NUF1tHa1T87/J9+7R7QZQf9mYziAVbL2sKXg6WqfmY/+eP3UdAKAu/p6HzlDda0sNO8bzjPbszAdKrQFqK9bsfGMUoZNG1eLpaJ2afyPf/Od3XQcBqKJYf22kOxWMpMXTkafhG9Z2A6i8aOX806hDJ426xbNU69T872MXupTSH7sOAlBWMZYz156d+WRcr29swdPROjW/K9+fQQABlNfYA6dj7MHTkY//fJQvrzDV9QQAJiG61D4pInA6CguepVqn5j/IJ6AKIYDiXc2HQub72bht1CYSPEvlLaFd+dfvTUYFGKmY9PlVPtk/+7PffXPGZeLB00u+IsIbPQ4B0J//HtW8m1ErZfAAUF8jnccDAKsRPAAUJ6X0/wEpVtl+zz8xTgAAAABJRU5ErkJggg==',
  routing:'data:image/png;base64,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',
@@ -279,8 +290,14 @@ const models={
  'M2-S6000-48GT4X-FA':{version:'12.5(1)B1106',banks:[[GE,1,48,1000,[10,100,1000]],[TE,49,52,10000,[1000,10000]]]},
  'M2-S6510-48V8C-FA':{version:'12.5(1)B0519P3-INTL',banks:[[TF,1,48,25000,[10000,25000]],[HE,49,56,100000,[40000,100000]]],split:[4]},
  'M2-S6510-48X8C-FA':{version:'12.5(1)B0519P3-INTL',banks:[[TE,1,48,10000,[1000,10000]],[HE,49,56,100000,[40000,100000]]],split:[4]},
- 'M2-S6510-32C-FA':{version:'12.5(1)B0519P3-INTL',banks:[[HE,1,32,100000,[40000,100000]]],split:[2,4]}
+ 'M2-S6510-32C-FA':{version:'12.5(1)B0519P3-INTL',banks:[[HE,1,32,100000,[40000,100000]]],split:[2,4]},
+ 'M2-S6520-24DC8QC-FA':{banks:[[TH,1,24,200000,[200000,100000]],[FH,25,32,400000,[400000,200000,100000]]]},
+ 'M2-S6920-32QC2X-FA':{banks:[[FH,1,32,400000,[400000,100000]],[TE,33,34,10000,[10000]]]},
+ 'M2-S6940-64QC2X-FA':{version:'12.5(1)B1306S7',banks:[[FH,1,64,400000,[400000,100000]],[TE,65,66,10000,[10000]]]},
+ 'M2-S6940-128QC2X-FA':{version:'12.5(1)B1306S7',banks:[[FH,1,128,400000,[400000,100000]],[TE,129,130,10000,[10000]]]},
+ 'M2-S6940-64OC2X-FA':{version:'12.5(1)B1306S7',banks:[[EH,1,64,800000,[800000]],[TE,65,66,10000,[1000,10000]]],split:[2],breakoutType:EH}
 };
+const serverRates={'1G':1000,'10G':10000,'100G':100000,'400G':400000,'2x400G':400000};
 const interfaceAliases=new Map([
  ['FastEthernet','Fa'],[GE,'Gi'],['MTGigabitEthernet','MT'],['FiveGigabitEthernet','Fi'],
  [TE,'Te'],['TwentyGigabitEthernet','Tw'],[TF,'TF'],['FortyGigabitEthernet','Fo'],
@@ -312,12 +329,18 @@ const norm=p=>{
 };
 const mac=d=>'0200.0000.'+d.id.toString(16).padStart(4,'0');
 const session=d=>{if(!sessions.has(d.id))sessions.set(d.id,{mode:'exec',block:'',log:'',history:[],index:0});return sessions.get(d.id)};
-function add(model){
- if(model&&!models[model])throw Error('未知型号');
+function add(model,serverType=model?null:'1G'){
+ if(model?!Object.hasOwn(models,model):!Object.hasOwn(serverRates,serverType))throw Error('未知型号');
  const count=lab.devices.filter(d=>sw(d)===!!model).length;
  if(count>=4)throw Error('每类设备最多 4 台');
  const id=lab.next++;
- const d={id,model,x:0.035+count*.235,y:model?.12:.73,name:(model?'SW':'Server')+id,bootedAt:Date.now(),cfg:empty(),vsu:empty(),virtual:false,ip:'',prefix:24,gw:''};
+ let name='SW'+id;
+ if(!model){
+  let number=1;
+  while(lab.devices.some(device=>!sw(device)&&device.name.toLowerCase().endsWith('server'+number)))number++;
+  name=serverType+'-Server'+number;
+ }
+ const d={id,model,serverType,x:0.035+count*.235,y:model?.12:.73,name,bootedAt:Date.now(),cfg:empty(),vsu:empty(),virtual:false,ip:'',prefix:24,gw:''};
  lab.devices.push(d);selected=id;return d;
 }
 const lines=(d,k)=>d.cfg.blocks[k]||[];
@@ -327,7 +350,7 @@ const val=(a,re,f='')=>{for(const x of [...a].reverse()){const m=x.match(re);if(
 const ifaceKeys=d=>Object.keys(d.cfg.blocks).filter(k=>k.startsWith('interface ')).map(k=>k.slice(10));
 const splitFor=(d,p)=>{const v=d.cfg.global.find(x=>x.toLowerCase()===('split interface '+p).toLowerCase()||x.toLowerCase().startsWith(('split interface '+p+' split-type ').toLowerCase()));return v?(v.endsWith(' 2')?2:4):0};
 function physical(d,includeVsl=false){
- if(!sw(d))return [{name:'eth0',rate:0,rates:[]}];
+ if(!sw(d))return (d?.serverType==='2x400G'?['eth0','eth1']:['eth0']).map(name=>({name,rate:serverRates[d?.serverType]||0,rates:[]}));
  const result=[];
  for(const [type,start,end,rate,rates] of models[d.model].banks)for(let n=start;n<=end;n++){
   const name=base(type,'0/'+n), split=splitFor(d,name);
@@ -352,7 +375,7 @@ function state(l){
  const a=by(l.a),b=by(l.b);
  if(!physical(a,true).some(p=>p.name===l.ap)||!physical(b,true).some(p=>p.name===l.bp))return {link:false,protocol:false,reason:'端口已拆分、合并或不可用'};
  if(has(int(a,l.ap),/^shutdown$/i)||has(int(b,l.bp),/^shutdown$/i))return {link:false,protocol:false,reason:'端口已关闭'};
- if(sw(a)&&sw(b)&&rate(a,l.ap)!==rate(b,l.bp))return {link:false,protocol:false,reason:'端口速率不匹配'};
+ if(!matchingSpeed(a,l.ap,b,l.bp))return {link:false,protocol:false,reason:'端口速率不匹配'};
  if(isVsl(a,l.ap)!==isVsl(b,l.bp))return {link:true,protocol:false,reason:'VSL 两端模式不一致'};
  if(isVsl(a,l.ap)&&(!vsDomain(a)||vsDomain(a)!==vsDomain(b)||member(a)===member(b)))return {link:true,protocol:false,reason:'VSU 域或成员 ID 不匹配'};
  const ma=val(int(a,l.ap),/^port-group \d+ mode (\w+)/i),mb=val(int(b,l.bp),/^port-group \d+ mode (\w+)/i);
@@ -434,7 +457,7 @@ function fabric(v,overlays=false){
  const cost=(d,p,v)=>Number(val(ag(d,p),new RegExp('^stp (?:mst '+mst(d,v)+' )?cost (\\d+)$','i'),20000000/(rate(d,p)||1000)));
  const prio=d=>Number(val(d.cfg.global,new RegExp('^stp mst '+mst(d,v)+' priority (\\d+)$','i'),32768));
  const rank=l=>Math.min(prio(by(l.a)),prio(by(l.b)));
- const valid=live().filter(l=>carries(by(l.a),l.ap,v)&&carries(by(l.b),l.bp,v));
+ const valid=live().filter(l=>activeHostLink(by(l.a),l.ap)&&activeHostLink(by(l.b),l.bp)&&carries(by(l.a),l.ap,v)&&carries(by(l.b),l.bp,v));
  const aggregate=new Set();
  for(const l of valid.sort((x,y)=>rank(x)-rank(y)||cost(by(x.a),x.ap,v)-cost(by(y.a),y.ap,v)||x.a-y.a||x.b-y.b)){
   const a=by(l.a),b=by(l.b),ga=group(a,l.ap),gb=group(b,l.bp);
@@ -526,7 +549,7 @@ function vxPeers(r=routing()){
  const source=(d,t)=>{
   const sourceInterface=norm(val(lines(d,'vtep'),/^source (.+)$/i));
   const configured=sourceInterface&&ips(d).find(x=>x.port===sourceInterface)?.ip;
-  const address=val(int(d,t),/^(?:overlaytunnel|tunnel) source (\S+)/i)||configured||val(d.cfg.global,/^vxlan outside center vtep-ip (\S+)/i);
+  const address=val(int(d,t),/^(?:overlaytunnel|tunnel) source (\S+)/i)||val(lines(d,'vtep'),/^source ipv4 (\S+)$/i)||configured||val(d.cfg.global,/^vxlan outside center vtep-ip (\S+)/i);
   return ips(d).some(x=>x.ip===address)?address:'';
  };
  const dMatch=(a,b,n)=>{
@@ -543,8 +566,11 @@ function vxPeers(r=routing()){
  }
  return result;
 }
-const hostV=d=>{const l=bound(d,'eth0');if(l&&state(l).protocol)return l.a===d.id?pvid(by(l.b),l.bp):pvid(by(l.a),l.ap);return 0};
-const owner=ip=>lab.devices.flatMap(d=>sw(d)?ips(d).filter(x=>x.ip===ip).map(x=>({d,x})):d.ip===ip?[{d,x:{ip:d.ip,p:d.prefix,port:'eth0',dev:d.id}}]:[])[0];
+// The host has one IP configuration. Prefer eth0 and fail over to eth1.
+const hostPort=d=>physical(d).find(({name})=>{const link=bound(d,name);return link&&state(link).protocol;})?.name;
+const hostV=d=>{const l=bound(d,hostPort(d));return l?(l.a===d.id?pvid(by(l.b),l.bp):pvid(by(l.a),l.ap)):0};
+const activeHostLink=(d,p)=>sw(d)||hostPort(d)===p;
+const owner=ip=>lab.devices.flatMap(d=>sw(d)?ips(d).filter(x=>x.ip===ip).map(x=>({d,x})):d.ip===ip?[{d,x:{ip:d.ip,p:d.prefix,port:hostPort(d)||'eth0',dev:d.id}}]:[])[0];
 const l2=(a,b,v)=>v?path(fabric(v,true).edges,a,b):null;
 const arpSeen=new Map();
 function learnPing(d,ip){
@@ -558,7 +584,7 @@ function hostArp(host){
   if(!sw(d))return d!==host&&arpSeen.has(d.id)&&same(host.ip,d.ip,host.prefix)&&canPing(host,d.ip)?[[d.ip,mac(d)]]:[];
   return ips(d).filter(x=>x.ip===host.gw&&canPing(host,x.ip)).map(x=>[x.ip,val(int(d,x.port),/^mac-address (.+)$/i,mac(d))]);
  }):[];
- return listRows(columnRow(['Address','Hardware','Interface'],[16,16]),entries.map(([ip,address])=>columnRow([ip,address,'eth0'],[16,16])));
+ return listRows(columnRow(['Address','Hardware','Interface'],[16,16]),entries.map(([ip,address])=>columnRow([ip,address,hostPort(host)||'eth0'],[16,16])));
 }
 function arpEntries(d){
  const rows=new Map();
@@ -645,6 +671,138 @@ function rangePorts(d,reference){
   return candidates[0];
  });
 }
+
+const is6940=d=>d.model?.startsWith('M2-S6940-');
+const supportsVsu=d=>sw(d)&&!is6940(d);
+const requireVsu=d=>{if(!supportsVsu(d))throw Error('VSU is not supported on '+d.model+'.');};
+const dcRules=[
+ ['vtep','source ipv4','{ipv4}',{requiredOnReset:true}],
+ ['vtep','arp suppress enable'],['vxlan','arp suppress enable'],
+ ['global','vxlan udp-port','{number}',{bounds:[1,65535]}],
+ ['global','fabric anycast-gateway-mac','{mac}'],
+ ['global','cnp cos','{number}',{bounds:[0,8]}],['global','nak cos','{number}',{bounds:[0,8]}],
+ ['interface','cnp counting enable','',['rx','tx','both']],
+ ['interface','nak counting enable'],['interface','qos ecn-statistics rx enable'],
+ ['global','priority-flow-control counting-interval','{number}',{bounds:[1,20]}],
+ ['global','queueing wred'],['global','ecmp cluster enable'],['global','ip ref load-balance dynamic enable']
+];
+const dcDisplay=[
+ 'display vxlan global','display vxlan udp-port','display vxlan arp suppress','display vxlan arp suppress vni {number}',
+ 'display ip ref load-balance',
+ ...['cnp counters','nak counters','priority-flow-control status','priority-flow-control statistics','qos wred-ecn statistics']
+  .flatMap(command=>['display '+command,'display '+command+' interface {if}'])
+];
+function dcConfigPaths(view){
+ const paths=dcRules.filter(([scope])=>scope===view).flatMap(([,key,arg,options])=>{
+  const full=arg?[key+' '+arg]:[key,...(Array.isArray(options)?options.map(option=>key+' '+option):[])];
+  const reset=options?.requiredOnReset?full:[key,...full.filter(path=>path!==key)];
+  return [...full,...['unset','reset'].flatMap(prefix=>reset.map(path=>prefix+' '+path))];
+ });
+ if(['interface','global'].includes(view))paths.push('priority-flow-control nodrop {list} on',
+  'priority-flow-control nodrop {list} off','reset priority-flow-control nodrop','reset priority-flow-control nodrop {list}');
+ if(view==='interface')paths.push(...['','unset ','reset '].map(prefix=>prefix+'qos queue {number} ecn'));
+ return paths;
+}
+function pfcPriorities(list){
+ const result=[];
+ for(const item of list.split(',')){
+  const [first,last=first]=item.split('-').map(Number);
+  if(!Number.isInteger(first)||!Number.isInteger(last)||first<0||last>7||last<first)throw Error('PFC priority must be in the range 0 to 7.');
+  for(let i=first;i<=last;i++)result.push(i);
+ }
+ return result;
+}
+function pfcConfig(config){
+ const priorities=new Map();
+ for(const command of config){
+  const match=command.match(/^priority-flow-control nodrop ([\d,-]+) (on|off)$/i);
+  if(match)for(const i of pfcPriorities(match[1]))priorities.set(i,match[2]==='on');
+ }
+ return priorities;
+}
+function dcEdit(d,view,block,config,line){
+ if(!is6940(d))return false;
+ const argument=line.replace(/^(unset|reset) /,'');
+ const remove=argument!==line;
+ const pfc=argument.match(/^priority-flow-control nodrop(?: ([\d,-]+))?(?: (on|off))?$/);
+ const queue=argument.match(/^qos queue (\d+) ecn$/);
+ const rule=dcRules.find(([scope,key])=>scope===view&&(argument===key||argument.startsWith(key+' ')));
+ if(!rule&&!(pfc&&['interface','global'].includes(view))&&!(queue&&view==='interface'))return false;
+ if(view==='interface'&&!physicalType(block.slice(10))&&!block.startsWith('interface '+AG+' '))throw Error('This command requires an Ethernet or aggregate interface.');
+ if(pfc){
+  const priorities=pfcConfig(config);
+  const selected=pfc[1]?pfcPriorities(pfc[1]):[...priorities.keys()];
+  for(const i of selected)if(remove)priorities.delete(i);else priorities.set(i,pfc[2]==='on');
+  for(let i=config.length-1;i>=0;i--)if(config[i].startsWith('priority-flow-control nodrop '))config.splice(i,1);
+  for(const enabled of [true,false]){
+   const list=[...priorities].filter(([,on])=>on===enabled).map(([i])=>i).sort((a,b)=>a-b);
+   if(list.length)config.push('priority-flow-control nodrop '+list.join(',')+' '+(enabled?'on':'off'));
+  }
+  return true;
+ }
+ const key=queue?'qos queue '+Number(queue[1])+' ecn':rule[1];
+ const value=argument.slice(key.length+1);
+ const bounds=queue?[1,8]:rule[3]?.bounds;
+ const numeric=queue?Number(queue[1]):Number(value);
+ if(bounds&&(!remove||queue||value)&&(numeric<bounds[0]||numeric>bounds[1]))throw Error('Value must be in the range '+bounds.join(' to ')+'.');
+ if(rule?.[2]==='{ipv4}'&&ipnum(value)==null)throw Error('Invalid IPv4 address.');
+ const matches=key==='source ipv4'?/^source /i:new RegExp('^'+key+'(?: |$)','i');
+ for(let i=config.length-1;i>=0;i--)if(matches.test(config[i])&&(!(remove&&key==='source ipv4')||config[i]===argument))config.splice(i,1);
+ if(!remove)config.push(queue?key:argument);
+ return true;
+}
+function dcRead(d,command){
+ if(!is6940(d))return;
+ if(command==='display vxlan udp-port')return 'VXLAN UDP Destination Port: '+val(d.cfg.global,/^vxlan udp-port (\d+)$/i,'4789');
+ if(command==='display vxlan global'){
+  const source=norm(val(lines(d,'vtep'),/^source (?!ipv4 )(.+)$/i));
+  const ip=val(lines(d,'vtep'),/^source ipv4 (\S+)$/i)||ips(d).find(entry=>entry.port===source)?.ip||'-';
+  return 'Local switch vtep ip: '+ip+'\nBinds with interface '+(source||'-')+
+   '\nAnycast mac: '+val(d.cfg.global,/^fabric anycast-gateway-mac (\S+)$/i,'-')+
+   '\nConfigured UDP destination port: '+val(d.cfg.global,/^vxlan udp-port (\d+)$/i,'4789');
+ }
+ const suppress=command.match(/^display vxlan arp suppress(?: vni (\d+))?$/);
+ if(suppress){
+  const enabled=has(lines(d,'vtep'),/^arp suppress enable$/i);
+  const rows=Object.keys(d.cfg.blocks).filter(k=>/^vxlan \d+$/.test(k)&&(!suppress[1]||k.slice(6)===suppress[1])).map(k=>{
+   const configured=has(lines(d,k),/^arp suppress enable$/i);
+   return [k.slice(6),configured?'Enable':'-',enabled&&configured?'Enable':'-'];
+  });
+  return 'GLOBAL ARP-SUPPRESS: '+(enabled?'ON':'OFF')+'\n'+listRows(columnRow(['VXLAN VNI','Configure','Effect Configure'],[14,18]),rows.map(row=>columnRow(row,[14,18])));
+ }
+ if(command==='display ip ref load-balance'){
+  const flag=re=>has(d.cfg.global,re)?'enable.':'disable.';
+  return 'dynamic-load-balance : '+flag(/^ip ref load-balance dynamic enable$/)+'\nhash-elasticity : '+flag(/^ecmp cluster enable$/);
+ }
+ const match=command.match(/^display (cnp counters|nak counters|priority-flow-control status|priority-flow-control statistics|qos wred-ecn statistics)(?: interface (.+))?$/i);
+ if(!match)return;
+ const available=[...physical(d).map(p=>p.name),...ifaceKeys(d).filter(p=>p.startsWith(AG+' '))];
+ if(match[2]&&!available.includes(match[2]))throw Error('Interface does not exist on '+d.model);
+ const ports=match[2]?[match[2]]:available;
+ const result=(header,rows)=>listRows(columnRow(header,[32,23]),rows.map(row=>columnRow(row,[32,23])));
+ if(match[1]==='priority-flow-control status'){
+  const global=pfcConfig(d.cfg.global);
+  const describe=map=>[...map].filter(([,on])=>on).map(([priority])=>priority).sort().join(',')||'-';
+  return result(['Interface','PriorityEnabledPFC','PriorityEnalbedPFCByUser'],ports.map(port=>{
+   const local=pfcConfig(int(d,port));
+   return [port,describe(new Map([...global,...local])),describe(local.size?local:global)];
+  }));
+ }
+ if(match[1]==='priority-flow-control statistics'){
+  const widths=[14,10,11,16,15];
+  const header=['Interface','Priority','PauseSend','PauseSend-Rate','PauseReceived','PauseReceived-Rate'];
+  const rows=ports.flatMap(port=>Array.from({length:8},(_,priority)=>columnRow([abbr(port),priority,0,0,0,0],widths)));
+  return listRows(columnRow(header,widths),rows);
+ }
+ if(match[1]==='qos wred-ecn statistics'){
+  const enabled=has(d.cfg.global,/^queueing wred$/);
+  return result(['Interface','ECN-enabled queues','Marked Packets'],ports.map(port=>[
+   port,enabled?int(d,port).flatMap(line=>line.match(/^qos queue (\d+) ecn$/)?.[1]||[]).join(',')||'-':'-',0
+  ]));
+ }
+ return result(['Interface','Input Packets','Output Packets'],ports.map(port=>[port,0,0]));
+}
+
 function edit(d,s,line,opt={}){
  const low=line.toLowerCase();
  if(low==='exit-address-family-mode'||low==='exit-address-family'){if(!s.block.includes(' / '))throw Error('Not in address-family configuration mode.');s.block=s.block.split(' / ')[0];return}
@@ -654,6 +812,7 @@ function edit(d,s,line,opt={}){
  if(low==='privilege'){s.mode='exec';s.block='';return}
  if(low==='config-system terminal'){s.mode='cfg';s.block='';return}
  if(low==='switch convert mode virtual'||/^switch convert mode standalone(?: \d+)?$/.test(low)){
+  requireVsu(d);
   if(s.mode!=='exec'||opt.file)throw Error('Enter privileged EXEC mode first.');
   if(low.endsWith('virtual')&&(!vsKey(d)||!(d.vsu.blocks['vsl-port']||[]).length))throw Error('Configure the VSU domain, member and VSL ports first.');
   d.virtual=low.endsWith('virtual');d.bootedAt=Date.now();checkConflicts(d);return 'Device restarted in '+(d.virtual?'VSU':'standalone')+' mode.';
@@ -688,6 +847,7 @@ function edit(d,s,line,opt={}){
  const v=views.find(([re])=>re.test(line));
  if(v){
   const k=v[1](line.match(v[0]));
+  if(vsBlock(k))requireVsu(d);
   if(opt.file&&vsBlock(k)!==(opt.file==='vsu'))throw Error('This section belongs to a different configuration file.');
   if(s.block.includes(' / '))throw Error('Exit address-family configuration mode first.');
   if(s.block&&!opt.file)throw Error('Use exit to return to global configuration mode.');
@@ -702,10 +862,14 @@ function edit(d,s,line,opt={}){
  if(opt.file==='vsu'&&!vsBlock(k))throw Error('Only VSU configuration sections are allowed in this file.');
  if(k.startsWith('interface ')&&isVsl(d,k.slice(10)))throw Error('This VSL port does not allow other configuration, including shutdown.');
  if(low==='shutdown'&&k.startsWith('interface ')&&protectedPort(d,k.slice(10)))throw Error('Cannot shut down a Peer-Link port.');
+ if(dcEdit(d,t,k,a,low))return;
+ if(is6940(d)&&t==='vtep'&&/^source (?!ipv4 )/i.test(line)&&patterns.vtep.some(re=>re.test(line))){
+  for(let i=a.length-1;i>=0;i--)if(/^source /i.test(a[i]))a.splice(i,1);
+ }
  const sp=line.match(/^(?:(unset|reset) )?split interface (.+?)(?: split-type (\d+))?$/i);
  if(sp&&t==='global'){
-  const p=norm(sp[2]),n=+(sp[3]||4);
-  if(!p.startsWith(HE+' ')||p.includes(':')||!models[d.model].split?.includes(n)||(!physical(d).some(x=>x.name===p)&&!splitFor(d,p)))throw Error('This breakout mode is not supported on the selected port.');
+  const p=norm(sp[2]),n=+(sp[3]||Math.max(...(models[d.model].split||[4])));
+  if(!p.startsWith((models[d.model].breakoutType||HE)+' ')||p.includes(':')||!models[d.model].split?.includes(n)||(!physical(d).some(x=>x.name===p)&&!splitFor(d,p)))throw Error('This breakout mode is not supported on the selected port.');
   if(protectedPort(d,p)||lab.links.some(l=>[l.a===d.id?l.ap:'',l.b===d.id?l.bp:''].some(q=>q.startsWith(p+':')&&protectedPort(d,q))))throw Error('Cannot split or merge a protected port.');
   const cmd='split interface '+p+(n===4?'':' split-type '+n);
   c.global=c.global.filter(x=>identity(x)!==identity(cmd));if(!sp[1])c.global.push(cmd);return;
@@ -775,6 +939,7 @@ function checkConflicts(d){
  for(const l of lab.links){const p=l.a===d.id?l.ap:l.b===d.id?l.bp:'';if(p&&isPeer(d,p)&&has(int(d,p),/^shutdown$/i))throw Error('Cannot shut down Peer-Link member '+p);}
 }
 function configText(d,kind,paste=true){
+ if(kind==='vsu')requireVsu(d);
  const c=kind==='vsu'?d.vsu:d.cfg;const a=[...c.global];
  const all=Object.keys(c.blocks).filter(k=>!k.includes(' / '));
  all.sort((x,y)=>{const rank=k=>k.startsWith('vlan ')?0:k.startsWith('interface '+AG)?1:k.startsWith('interface ')?2:k.startsWith('vxlan ')?4:3;return rank(x)-rank(y)});
@@ -789,6 +954,7 @@ function configText(d,kind,paste=true){
  return [...a,...(a.length?['!']:[]),...expanded].join('\n')+'\n';
 }
 function parseConfig(d,kind,value){
+ if(kind==='vsu')requireVsu(d);
  const target=clone(d),s={mode:'cfg',block:''};target[kind]=empty();
  if(kind==='cfg')target.name='SW'+target.id;
  const problems=[];
@@ -810,8 +976,8 @@ function install(d,kind,value){
 }
 const abbr=p=>{const i=p.indexOf(' ');return i<0||!interfaceAliases.has(p.slice(0,i))?p:interfaceAliases.get(p.slice(0,i))+p.slice(i+1)};
 function listRows(head,rows){return [head,...rows].join('\n')}
-// Generic servers advertise their eth0 port as an LLDP station.
-const enabledLldp=(d,p,direction)=>!d?false:!sw(d)?p==='eth0'&&direction==='tx':has(d.cfg.global,/^lldp enable$/i)&&!has(int(d,p),/^unset lldp enable$/i)&&val(int(d,p),/^lldp mode (tx|rx|txrx)$/i,'txrx').includes(direction);
+// Generic servers advertise each connected port as an LLDP station.
+const enabledLldp=(d,p,direction)=>!d?false:!sw(d)?physical(d).some(port=>port.name===p)&&direction==='tx':has(d.cfg.global,/^lldp enable$/i)&&!has(int(d,p),/^unset lldp enable$/i)&&val(int(d,p),/^lldp mode (tx|rx|txrx)$/i,'txrx').includes(direction);
 function columnRow(values,widths){return values.map((x,i)=>String(x).padEnd(widths[i]||0)).join(' ').trimEnd()}
 function vlanRanges(vlans){
  const sorted=[...vlans].sort((a,b)=>a-b),groups=[];
@@ -904,46 +1070,58 @@ function displayLacp(d,key){
 }
 const s6510VersionSample={software:'S6500_HULKOS 12.5(1)B0519',
   hardware:'2.00',build:'M07492306082026',boot:'1.3.44(Master) 1.3.33(Slave)',rboot:'2.10.8',core:'5.4.241-Cavium-Octeon+',partition:'3'};
+const s6940VersionSample={hardware:'1.00',
+  bios:'1.2.1(Master) 1.2.1(Slave)',rboot:'1.3.36'};
 const versionProfiles={
+ 'M2-S6940-128QC2X-FA':{...s6940VersionSample,description:'400G Routing Switch'},
+ 'M2-S6940-64QC2X-FA':{...s6940VersionSample,description:'400G Routing Switch'},
+ 'M2-S6940-64OC2X-FA':{...s6940VersionSample,description:'800G Routing Switch'},
  'M2-S6000-48GT4X-FA':{description:'10G Ethernet Switch', software:'M2-S6000E_HULKOS 12.5(1)B1106',
   hardware:'1.00',build:'M05342010072023',boot:'1.4.32(Master) 1.4.3(Slave)',rboot:'1.2.3',core:'5.4.231-gbac672960953'},
  'M2-S6510-48V8C-FA':{...s6510VersionSample,description:'Full 25G Routing Switch'},
  'M2-S6510-48X8C-FA':{...s6510VersionSample,description:'10G Routing Switch'},
- 'M2-S6510-32C-FA':{...s6510VersionSample,description:'100G Routing Switch'}
+ 'M2-S6510-32C-FA':{...s6510VersionSample,description:'100G Routing Switch'},
+ 'M2-S6520-24DC8QC-FA':{...s6510VersionSample,description:'200G Routing Switch'},
+ 'M2-S6920-32QC2X-FA':{...s6510VersionSample,description:'400G Routing Switch'}
 };
 function displayVersion(d){
  const info=x=>{
-  const p=versionProfiles[x.model], elapsed=Math.max(0,Math.floor((Date.now()-x.bootedAt)/1000));
+  const p=versionProfiles[x.model]||{description:'Data Center Switch',software:models[x.model].version||'HULKOS'}, elapsed=Math.max(0,Math.floor((Date.now()-x.bootedAt)/1000));
   const two=n=>String(n).padStart(2,'0');
   const uptime=[Math.floor(elapsed/86400),two(Math.floor(elapsed/3600)%24),two(Math.floor(elapsed/60)%60),two(elapsed%60)].join(':');
   const time=new Date(x.bootedAt),start=[time.getFullYear(),two(time.getMonth()+1),two(time.getDate())].join('-')+' '+[time.getHours(),time.getMinutes(),time.getSeconds()].map(two).join(':');
-  return {...p,model:x.model.replace(/-FA$/,''),start,uptime,software:p.software||'S6500_HULKOS '+models[x.model].version,serial:'SIM-'+String(x.id).padStart(8,'0')};
+  return {...p,model:x.model.replace(/-FA$/,''),start,uptime,software:p.software||(p.bios?'S6940_HULKOS ':'S6500_HULKOS ')+models[x.model].version,serial:'SIM-'+String(x.id).padStart(8,'0')};
  };
  const row=(name,value,width,indent='')=>indent+name.padEnd(width)+': '+(value||'N/A');
  const p=info(d);
  const system=[
-  ['System description','Micas '+p.description+'('+p.model+') By Micas Networks'],['System start time',p.start],['System uptime',p.uptime],
-  ['System hardware version',p.hardware],['System software version',p.software],['System patch number','NA'],['System software number',p.build],
-  ['System serial number',p.serial],['System boot version',p.boot],['System rboot version',p.rboot],['System core version',p.core]
+  ['System description',p.bios?'Micas '+p.description+'('+p.model.replace(/^M2-/,'')+') By Micas':'Micas '+p.description+'('+p.model+') By Micas Networks'],['System start time',p.start],['System uptime',p.uptime],
+  ['System hardware version',p.hardware],['System software version',p.software],['System patch number','NA'],
+  ...(!p.bios?[['System software number',p.build]]:[]),
+  ['System serial number',p.serial],
+  p.bios?['System bios version',p.bios]:['System boot version',p.boot],
+  ['System rboot version',p.rboot],...(!p.bios?[['System core version',p.core]]:[])
  ];
  if(p.partition)system.push(['System cpu partition',p.partition]);
  const peer=d.virtual&&partner(d,isVsl),members=peer?[d,peer].sort((a,b)=>Number(member(a))-Number(member(b))):[d];
  const modules=members.flatMap(x=>{
   const m=info(x),slot=peer?member(x):0;
   return ['  Slot '+slot+' : '+m.model,...[
-   ['System uptime',m.uptime],['Hardware version',m.hardware],['Boot version',m.boot],['Rboot version',m.rboot],
-   ['Software version',m.software],['Software number',m.build],['Serial number',m.serial]
+   ['System uptime',m.uptime],['Hardware version',m.hardware],
+   m.bios?['Bios version',m.bios]:['Boot version',m.boot],['Rboot version',m.rboot],
+   ['Software version',m.software],...(!m.bios?[['Software number',m.build]]:[]),['Serial number',m.serial]
   ].map(([name,value])=>row(name,value,20,'    '))];
  });
  return [...system.map(([name,value])=>row(name,value,24)),'Module information:',...modules].join('\n');
 }
 function displaySplitSummary(d){
+ if(!models[d.model].split)return 'No breakout ports are simulated on this model.';
  const rows=['* means restart or reset is to be needed.','Port         SpliteStatus  SplitPorts'];
  for(const [type,start,end] of models[d.model].banks){
-  if(type!==HE||!models[d.model].split)continue;
+  if(type!==(models[d.model].breakoutType||HE)||!models[d.model].split)continue;
   for(let n=start;n<=end;n++){
    const port=base(type,'0/'+n),split=splitFor(d,port),short=abbr(port);
-   const children=Array.from({length:split||4},(_,i)=>short+':'+(i+1));
+   const children=Array.from({length:split||Math.max(...models[d.model].split)},(_,i)=>short+':'+(i+1));
    rows.push(short.padEnd(13)+(split?'split':'merged').padEnd(14)+children.join(' '));
   }
  }
@@ -1062,6 +1240,8 @@ function displayVxMac(d,query){
  ]);
 }
 function display(d,c){
+ if(/^display switch virtual(?: |$)/i.test(c))requireVsu(d);
+ const dc=dcRead(d,c);if(dc!==undefined)return dc;
  const vxMac=c.match(/^display vxlan (mac-addr-table|mac-bgp)(?: address ([\da-f.]+))?(?: vni (\d+))?(?: (local|remote))?$/i);
  if(vxMac)return displayVxMac(d,vxMac);
  const vniMac=c.match(/^display mac-addr-table(?: address ([\da-f.]+))? vni (\d+)(?: all)?$/i);
@@ -1077,7 +1257,7 @@ function display(d,c){
  if(c==='display memory')return 'System Memory: 1000000KB total, 460000KB used, 540000KB free, 540000KB available, 46.0% used rate\nSwap: 0KB total, 0KB free';
  if(c==='display fan'){
   const widths=[7,20,10,17];
-  return [columnRow(['Fan id','Type','Status','Hardware Version','Serial Number'],widths),columnRow(['1',d.model.includes('S6000')?'Built-in':'M6510-FAN-F','ok','2.00','SIM-FAN-'+d.id],widths)].join('\n');
+  return [columnRow(['Fan id','Type','Status','Hardware Version','Serial Number'],widths),columnRow(['1',d.model.includes('S6000')?'Built-in':d.model.includes('S6510')?'M6510-FAN-F':'Simulated fan module','ok','2.00','SIM-FAN-'+d.id],widths)].join('\n');
  }
  if(c.startsWith('display system diag-info'))return collectSupport(d,c);
 
@@ -1317,7 +1497,8 @@ function commandPaths(d,s){
  if(!sw(d))return ['ipconfig','arp -a','ping {ipv4}'];
  const routerKeyword=d.model.includes('S6000')?'router':'router-protocol';
  const vlanKeyword=d.model.includes('S6000')?'vlan':'vlan-id';
- const common=[...cliDisplay,'display current-config '+routerKeyword+' bgp','display current-config '+routerKeyword+' ospf',
+ const vsu=supportsVsu(d),split=!!models[d.model].split;
+ const common=[...cliDisplay.filter(path=>vsu||!path.startsWith('display switch virtual')),...(is6940(d)?dcDisplay:[]),'display current-config '+routerKeyword+' bgp','display current-config '+routerKeyword+' ospf',
   ...['',' address {mac}'].flatMap(address=>['',' '+vlanKeyword+' {number}',' interface {if}',' '+vlanKeyword+' {number} interface {if}'].map(filter=>'display mac-addr-table'+address+filter)),
   ...(routerKeyword==='router-protocol'?['display current-config router-protocol bgp instance {number}']:[]),
   'display mac-addr-table vni {number}','display mac-addr-table vni {number} all','display mac-addr-table address {mac} vni {number}',
@@ -1327,15 +1508,16 @@ function commandPaths(d,s){
   ]:[]),
   'ping {ipv4}','exit'];
  if(s.mode==='support')return [...common,...supportCommands];
- if(s.mode!=='cfg')return [...common,...checkpointCommands,'debugging support','privilege','config-system terminal','write','save','switch convert mode virtual','switch convert mode standalone','switch convert mode standalone {number}'];
+ if(s.mode!=='cfg')return [...common,...checkpointCommands,'debugging support','privilege','config-system terminal','write','save',...(vsu?['switch convert mode virtual','switch convert mode standalone','switch convert mode standalone {number}']:[])];
  const view=s.block.startsWith('interface-range ')?'interface':s.block==='evpn'?'evpn':viewType(s.block);
  const isAf=s.block.includes(' / address-family ');
- const cfg=(cliConfig[view]||[]).filter(x=>!isAf||!x.startsWith('address-family-mode '));
+ const cfg=(cliConfig[view]||[]).filter(path=>(!isAf||!path.startsWith('address-family-mode '))&&
+  (vsu||!vsBlock(view)&&!vsBlock(path))&&(split||!path.startsWith('split ')));
  const aggregate=s.block.startsWith('interface '+AG+' ');
  const minimum=aggregate?['aggregateport member minimum {number}','aggregateport member minimum action shutdown',
   ...['unset','reset'].flatMap(prefix=>[prefix+' aggregateport member minimum',prefix+' aggregateport member minimum action'])]:[];
- return [...common,'end',...(isAf?['exit-address-family-mode']:[]),...cfg,...minimum,
-  ...['unset','reset'].flatMap(x=>(cliRemove[view]||[]).map(y=>x+' '+y))];
+ return [...common,'end',...(isAf?['exit-address-family-mode']:[]),...cfg,...minimum,...(is6940(d)?dcConfigPaths(view):[]),
+  ...['unset','reset'].flatMap(x=>(cliRemove[view]||[]).filter(path=>split||!path.startsWith('split ')).map(y=>x+' '+y))];
 }
 const argument={
  '{slot}':/^\d+(?:\/\d+)?$/,'{number}':/^\d+$/,'{list}':/^\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*$/,'{text}':/^.+$/,'{ipv4}':/^(?:\d+\.){3}\d+$/,
@@ -1426,7 +1608,7 @@ function cliSuggestions(d,s,input){
  const match=input.match(/^(.*?)([^\s]*)$/),prefix=match[1],word=match[2].toLowerCase();
  const paths=cliWalk(d,s,prefix.trim().split(/\s+/).filter(Boolean));
  const requested=interfaceNumberHints(d,paths,word);
- if(requested?.length)return {prefix,word,next:requested.sort(cliHintOrder.compare),interfaceNumbers:true};
+ if(requested?.length)return {prefix,word,next:requested.sort(cliHintOrder.compare)};
  const bank=s.block.startsWith('interface ')?physical(d,true).find(p=>p.name===s.block.slice(10)):null;
  const ethernetTypes=new Set(models[d.model]?.banks.map(([type])=>type));
  const tokens=paths.flatMap(x=>{
@@ -1437,12 +1619,6 @@ function cliSuggestions(d,s,input){
  });
  const next=[...new Set(tokens.filter(x=>x.toLowerCase().startsWith(word)||!word&&x.startsWith('{')))];
  return {prefix,word,next:next.sort(cliHintOrder.compare)};
-}
-function formatCliHints(result){
- if(!result.interfaceNumbers)return result.next.join('  ');
- const rows=[];
- for(let i=0;i<result.next.length;i+=8)rows.push(result.next.slice(i,i+8).join('  '));
- return rows.join('\n');
 }
 const prompt=d=>{const s=session(d);return !sw(d)?d.name+'>':d.name+(s.mode==='support'?'(support)':s.mode==='cfg'?(s.block?'(cfg-'+(s.block.startsWith('interface-range ')?'if-range':s.block.startsWith('interface ')?'if-'+s.block.slice(10):s.block.split(' ')[0])+')':'(cfg)'):'')+'#'};
 const MAX_CLI_LOG_LINES=1000;
@@ -1535,7 +1711,7 @@ function protocolLogSnapshot(){
    record(d,'vsu-role|'+label,'%VSU-5-DTM_NODE_ROLE: Local device'+member(d)+'(MAC:'+mac(d)+') is '+label+'.');
   }
   for(const [type,start,end] of models[d.model].banks){
-   if(type!==HE||!models[d.model].split)continue;
+   if(type!==(models[d.model].breakoutType||HE)||!models[d.model].split)continue;
    for(let i=start;i<=end;i++){
     const port=base(type,'0/'+i),split=splitFor(d,port);
     if(split){const text='%SPLIT-5-CHANGED: Interface '+port;record(d,'split|'+port,text+' split complete.',text+' merge complete.');}
@@ -1644,7 +1820,7 @@ function execute(d,input){
     const ok=learnPing(d,ip);
     append(d,'PING '+ip+'\n'+(ok?'Reply from '+ip+': bytes=56\n4 packets transmitted, 4 received, 0% packet loss':'Request timeout\n4 packets transmitted, 0 received, 100% packet loss')+'\n');continue;
    }
-   if(!sw(d)){if(c==='ipconfig')append(d,'eth0  '+(d.ip||'-')+'/'+d.prefix+'  gateway '+(d.gw||'-')+'  MAC '+mac(d)+'\n');else if(c==='arp -a')append(d,hostArp(d)+'\n');else throw Error('command not found');continue}
+   if(!sw(d)){if(c==='ipconfig')append(d,physical(d).map(({name})=>name+'  '+(name===(hostPort(d)||'eth0')?(d.ip||'-')+'/'+d.prefix+'  gateway '+(d.gw||'-')+'  ':'')+'MAC '+mac(d)).join('\n')+'\n');else if(c==='arp -a')append(d,hostArp(d)+'\n');else throw Error('command not found');continue}
    if(/^display /i.test(c)){const output=displayFilter(display(d,c),pipe<0?null:raw.slice(pipe+1));if(output)append(d,output+'\n');continue}
    if(c==='save'||c==='write'){append(d,'Configuration retained. Use the configuration menu to export it.\n');continue}
    if(c==='debugging support'){s.mode='support';s.block='';append(d,'%Warning: Enter debugging support mode.\n');continue;}
@@ -1697,7 +1873,8 @@ function setupScenario(key){
  refreshLabStatus();
  if(key==='empty'){render();return}
  const model=key==='evpn'||key==='static'||key==='vsu'?'M2-S6510-48X8C-FA':'M2-S6000-48GT4X-FA';
- const a=add(model),b=add(model),h=add(null),j=add(null);
+ const serverType=model.includes('S6000')?'1G':'10G';
+ const a=add(model),b=add(model),h=add(null,serverType),j=add(null,serverType);
  a.x=.17;a.y=.16;b.x=.68;b.y=.39;h.x=.10;j.x=.72;
  const type=model.includes('S6000')?GE:TE,p=n=>base(type,'0/'+n);
  const l3=['ospf','bgp','ibgp'].includes(key);
@@ -1780,6 +1957,10 @@ function renderCable(){
  const anchor=board.querySelector('.node[data-id="'+(source?.id??cableMenu)+'"]');
  menu.hidden=!anchor;
  $('beginCable').hidden=!!source;
+ const remove=$('removeTopologyDevice');
+ remove.hidden=!!source;
+ remove.disabled=deviceHasProtectedLinks(cableMenu);
+ remove.title=remove.disabled?t('设备存在受保护的互联'):'';
  $('cableControls').hidden=!source;
  if(source){
   $('sourceLabel').textContent=source.name+' · '+t('源端口');
@@ -1806,7 +1987,8 @@ function eligibleCablePorts(target){
  verifyCableLayers(source,target);return free;
 }
 function matchingSpeed(source,port,target,peerPort){
- return !sw(source)||!sw(target)||rate(source,port)===rate(target,peerPort);
+ const a=rate(source,port),b=rate(target,peerPort);
+ return !a||!b||a===b;
 }
 function dropCable(target){
  const source=by(cable.source),port=cable.port,free=eligibleCablePorts(target);
@@ -2030,7 +2212,7 @@ function renderBoard(){
  for(const d of lab.devices){
   const n=document.createElement('button');n.className='node'+(showDeviceSelection&&selected===d.id?' selected':'');n.dataset.id=d.id;const p=pos(d);n.style.left=p.x+'px';n.style.top=p.y+'px';
   const title=document.createElement('strong');title.textContent=d.name;
-  const sub=document.createElement('small');sub.textContent=sw(d)?d.model.split('-').slice(1,3).join('-'):d.ip||t('通用服务器');n.title=sw(d)?d.model+' · '+models[d.model].version:d.name;
+  const sub=document.createElement('small');sub.textContent=sw(d)?d.model.replace(/-(?:RA|FA)$/i,''):d.ip||t('通用服务器');n.title=sw(d)?[d.model,models[d.model].version].filter(Boolean).join(' · '):d.name;
   const icon=document.createElement('img');icon.className='node-icon';icon.alt='';icon.draggable=false;
   icon.src=deviceIcons[sw(d)?d.model.includes('S6000')?'access':'routing':'server'];
   const copy=document.createElement('span');copy.className='node-copy';copy.append(title,sub);n.append(icon,copy);
@@ -2068,10 +2250,11 @@ function render(){
   row.insertCell().append(btn);return row;
  }));
  $('selectedTitle').textContent=d?d.name+' · '+(sw(d)?d.model:t('通用服务器')):t('设备控制台');
+ $('vsuConfigFiles').classList.toggle('hidden',!supportsVsu(d));
  $('tools').classList.toggle('hidden',!sw(d));$('hostFields').classList.toggle('hidden',!d||sw(d));
  if(d&&!sw(d)){$('hostIp').value=d.ip;$('hostPrefix').value=d.prefix;$('hostGateway').value=d.gw}
  for(const id of ['checkInterfaces','checkConfig'])$(id).disabled=!sw(d);
- $('removeDevice').disabled=!d||lab.links.some(l=>(l.a===d?.id||l.b===d?.id)&&protectLink(l));
+ $('removeDevice').disabled=!d||deviceHasProtectedLinks(d.id);
  $('cli').hidden=!d;$('command').disabled=!d;$('prompt').textContent=d?prompt(d):'';
  wholeConsoleSelected=false;
  const terminal=$('terminal'),consoleBox=$('console'),log=d?session(d).log:'Load a lab or add a device to open the console.';
@@ -2091,7 +2274,7 @@ function download(name,content,type='text/plain'){
 let pendingFile=null;
 function choose(accept,fn){pendingFile=fn;$('file').accept=accept;$('file').value='';$('file').click()}
 function exportTopologyFile(){
- const devices=lab.devices.map(({id,model,name,x,y,cfg,vsu,virtual,ip,prefix,gw})=>({id,model,name,x,y,cfg,vsu,virtual,ip,prefix,gw}));
+ const devices=lab.devices.map(({id,model,serverType,name,x,y,cfg,vsu,virtual,ip,prefix,gw})=>({id,model,serverType,name,x,y,cfg,vsu,virtual,ip,prefix,gw}));
  download('hulkos-topology.json',JSON.stringify({format:'hulkos-topology',version:1,devices,links:lab.links},null,2),'application/json');
 }
 function readTopology(value){
@@ -2115,8 +2298,11 @@ function readTopology(value){
     !bounded(data.x)||!bounded(data.y)||typeof data.virtual!=='boolean'||!address(data.ip)||!address(data.gw)||
     !Number.isInteger(data.prefix)||data.prefix<0||data.prefix>32)fail();
   const {id,model,name,x,y,virtual,ip,prefix,gw}=data;
-  const device={id,model,name,x,y,virtual,ip,prefix,gw,bootedAt,cfg:readConfig(data.cfg),vsu:readConfig(data.vsu)};
-  if(!sw(device)&&virtual||virtual&&!vsKey(device))fail();
+  const serverType=data.serverType??null;
+  if(serverType!==null&&(model||!Object.hasOwn(serverRates,serverType)))fail();
+  const device={id,model,serverType,name,x,y,virtual,ip,prefix,gw,bootedAt,cfg:readConfig(data.cfg),vsu:readConfig(data.vsu)};
+  if(virtual&&(!supportsVsu(device)||!vsKey(device)))fail();
+  if(is6940(device)&&(device.vsu.global.length||Object.keys(device.vsu.blocks).length||Object.keys(device.cfg.blocks).some(vsBlock)))fail();
   byId.set(id,device);
  }
  const devices=[...byId.values()];
@@ -2128,7 +2314,7 @@ function readTopology(value){
   if(!sw(d))return false;
   // Retain cables on a parent or child port made unavailable by a later breakout change.
   const match=/^([a-zA-Z]+) 0\/(\d+)(?::([1-4]))?$/.exec(p);
-  return !!match&&models[d.model].banks.some(([type,start,end])=>type===match[1]&&+match[2]>=start&&+match[2]<=end&&(!match[3]||type===HE&&models[d.model].split));
+  return !!match&&models[d.model].banks.some(([type,start,end])=>type===match[1]&&+match[2]>=start&&+match[2]<=end&&(!match[3]||type===(models[d.model].breakoutType||HE)&&models[d.model].split));
  }
  const links=input.links.map(link=>{
   if(!isRecord(link))fail();
@@ -2173,6 +2359,7 @@ const deviceForm=$('deviceForm');
 const deviceType=()=>deviceForm.elements.deviceType.value;
 function refreshDevicePicker(){
  $('modelField').hidden=deviceType()!=='switch';
+ $('serverTypeField').hidden=deviceType()!=='server';
  const error=$('devicePickerError');error.textContent='';error.hidden=true;
 }
 $('pickerSwitchIcon').src=deviceIcons.access;
@@ -2183,7 +2370,8 @@ deviceForm.addEventListener('change',refreshDevicePicker);
 deviceForm.addEventListener('submit',e=>{
  e.preventDefault();
  try{
-  add(deviceType()==='switch'?$('model').value:null);
+  if(deviceType()==='switch')add($('model').value);
+  else add(null,$('serverType').value);
   $('devicePicker').close();render();
  }catch(err){const error=$('devicePickerError');error.textContent=t(err.message);error.hidden=false}
 });
@@ -2260,7 +2448,27 @@ document.addEventListener('keydown',e=>{
 $('setHost').onclick=()=>ui(()=>{const d=by(selected),ip=$('hostIp').value.trim(),p=$('hostPrefix').value,g=$('hostGateway').value.trim();if(ip&&ipnum(ip)==null||g&&ipnum(g)==null||!/^\d{1,2}$/.test(p)||+p>32)throw Error('请检查 IPv4 地址、前缀长度或网关');d.ip=ip;d.prefix=+p;d.gw=g;arpSeen.clear();notice('服务器地址已更新')});
 $('checkInterfaces').onclick=()=>execute(by(selected),'display interfaces brief');
 $('checkConfig').onclick=()=>execute(by(selected),'display current-config');
-$('removeDevice').onclick=()=>ui(()=>{if(lab.links.some(l=>(l.a===selected||l.b===selected)&&protectLink(l)))throw Error('设备存在受保护的互联');const before=syslogSnapshot();lab.links=lab.links.filter(l=>l.a!==selected&&l.b!==selected);lab.devices=lab.devices.filter(d=>d.id!==selected);sessions.delete(selected);selected=lab.devices[0]?.id??null;arpSeen.clear();emitSyslog(before)});
+function deviceHasProtectedLinks(id){
+ return lab.links.some(link=>(link.a===id||link.b===id)&&protectLink(link));
+}
+function requestDeviceRemoval(id){
+ const device=by(id);
+ if(!device||deviceHasProtectedLinks(id))return;
+ if(!confirm(t('确认删除 {device} 及其所有连线？').replace('{device}',device.name)))return;
+ ui(()=>{
+  const before=syslogSnapshot();
+  resetCable();
+  lab.links=lab.links.filter(link=>link.a!==id&&link.b!==id);
+  lab.devices=lab.devices.filter(item=>item.id!==id);
+  sessions.delete(id);
+  selected=lab.devices[0]?.id??null;
+  arpSeen.clear();
+  $('removeDevice').closest('details').open=false;
+  emitSyslog(before);
+ });
+}
+$('removeDevice').onclick=()=>requestDeviceRemoval(selected);
+$('removeTopologyDevice').onclick=()=>requestDeviceRemoval(cableMenu);
 $('clearTerm').onclick=()=>{const d=by(selected);if(d){session(d).log='';render()}};
 $('importConfig').onclick=()=>importFile('cfg');$('importVsu').onclick=()=>importFile('vsu');
 $('exportConfig').onclick=()=>download('config.text',configText(by(selected),'cfg'));
@@ -2373,7 +2581,7 @@ $('command').addEventListener('keydown',e=>{
    return;
   }
   if(el.selectionStart!==el.value.length)return;
-  const suggestions=cliSuggestions(d,s,el.value),{prefix:before,word,next:options}=suggestions;
+  const {prefix:before,word,next:options}=cliSuggestions(d,s,el.value);
   const next=options.filter(x=>!x.startsWith('{')&&x!=='<cr>');
   if(next.length){
    e.preventDefault();
@@ -2382,7 +2590,7 @@ $('command').addEventListener('keydown',e=>{
     let common=next[0];
     while(!next.every(x=>x.startsWith(common)))common=common.slice(0,-1);
     if(common.length>word.length)el.value=before+common;
-    else{append(d,prompt(d)+' '+el.value+'\n'+formatCliHints({...suggestions,next})+'\n');render()}
+    else{append(d,prompt(d)+' '+el.value+'\n'+next.join('\n')+'\n');render()}
    }
   }
  }
@@ -2426,7 +2634,7 @@ workspaceSplit.addEventListener('keydown',event=>{
 });
 workspaceSplit.addEventListener('dblclick',()=>resizeWorkspace(47));
 
-setOptions($('model'),Object.keys(models).map(x=>[x,x]));setOptions($('scenario'),Object.entries(scenarioNames));
+setOptions($('model'),Object.keys(models).map(x=>[x,x]));setOptions($('serverType'),Object.keys(serverRates).map(x=>[x,x]));setOptions($('scenario'),Object.entries(scenarioNames));
 $('coverage').textContent='已收录各实验的主要 IPv4 命令和状态。复杂策略、完整 CLI 命令树、协议定时、报文级转发、完整设备回显字段及跨版本差异未覆盖。';
 const staticTexts=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
