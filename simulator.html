@@ -92,9 +92,11 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
  #workspaceSplit:hover::after,#workspaceSplit:focus-visible::after,#workspaceSplit[data-dragging]::after{background:var(--accent)}
 }
 
-#topologyPanel[data-command-view] > :not(#commandSupportPanel){display:none}
-#commandSupportPanel{padding:16px;min-width:0}
-.command-support-scroll{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:8px}
+#topologyPanel{position:relative}
+#topologyPanel[data-command-view] > :not(#commandSupportPanel){visibility:hidden;pointer-events:none}
+#commandSupportPanel{position:absolute;inset:0;padding:16px;min-width:0}
+#commandSupportPanel:not([hidden]){display:flex;flex-direction:column}
+.command-support-scroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .command-support-table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
 .command-support-table th,.command-support-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:center}
 .command-support-table thead th{position:sticky;top:0;z-index:2;background:#edf4f7;min-width:85px}
@@ -104,6 +106,7 @@ body.workspace-resizing,body.workspace-resizing *{user-select:none;-webkit-user-
 .command-chapter button{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:3px}.command-chapter button:before{content:"▸";margin-right:7px}.command-chapter button[aria-expanded=true]:before{content:"▾"}.command-support-table tr[hidden]{display:none}
 .command-support-table .command-subchapter :is(th,td){background:#f2f7f9}.command-subchapter button{padding-left:19px}
 .command-support-total{display:block;margin-top:4px;font-weight:500;color:var(--muted)}
+html[lang="ja"] .command-chapter button{white-space:nowrap}
 .command-support-table code{overflow-wrap:anywhere}
 .command-support-table td[data-supported=true]{color:#087449}
 .command-support-table td[data-supported=false]{color:#a33430}
@@ -925,6 +928,16 @@ function edit(d,s,line,opt={}){
   if(!remove)a.push('aggregateport member minimum '+(forAction?argument:String(+argument)));
   return;
  }
+ const macLimit=line.match(/^(?:(unset|reset) max-dynamic-mac-count|max-dynamic-mac-count (\d+))$/i);
+ if(macLimit&&t==='interface'){
+  const port=k.slice(10);
+  if((!physicalType(port)&&!port.startsWith(AG+' '))||routed(d,port))throw Error('This command requires a Layer 2 Ethernet or aggregate interface.');
+  const limit=Number(macLimit[2]),maximum=is6940(d)?8000:64000;
+  if(!macLimit[1]&&(limit<1||limit>maximum))throw Error('MAC address limit must be between 1 and '+maximum+'.');
+  for(let i=a.length-1;i>=0;i--)if(/^max-dynamic-mac-count /i.test(a[i]))a.splice(i,1);
+  if(!macLimit[1])a.push('max-dynamic-mac-count '+limit);
+  return;
+ }
  const speed=line.match(/^(?:(unset|reset) )?speed(?: (\d+(?:G)?|auto))?$/i);
  if(speed&&t==='interface'){
   const p=k.slice(10),opts=physical(d,true).find(x=>x.name===p);
@@ -1304,6 +1317,23 @@ function displayHardware(d,kind){
  return ['Chassis-type: '+d.model.replace(/^M2-|-FA$/g,''),'Power-redun: NA','Energy-saving: NA',
   '',...supplies,'',...summary].join('\n');
 }
+const interfaceMacLimit=(d,port)=>Number(val(int(d,port),/^max-dynamic-mac-count (\d+)$/i));
+function learnedInterfaceMacs(d){
+ const counts=new Map(),rows=[];
+ for(const [id] of arpSeen){
+  const host=by(id);
+  if(!host||sw(host))continue;
+  const vlan=hostV(host),hop=l2(d.id,host.id,vlan)?.[0];
+  const egress=hop&&(hop.a===d.id?hop.ap:hop.bp);
+  if(!egress||egress.startsWith('VXLAN '))continue;
+  const aggregate=group(d,egress),port=aggregate?base(AG,aggregate):egress;
+  const limit=interfaceMacLimit(d,port),count=counts.get(port)||0;
+  if(limit&&count>=limit)continue;
+  counts.set(port,count+1);
+  rows.push({vlan,mac:mac(host),port});
+ }
+ return {rows,counts};
+}
 function display(d,c){
  requireVxlan(d,c);
  if(/^display switch virtual(?: |$)/i.test(c))requireVsu(d);
@@ -1468,18 +1498,23 @@ function display(d,c){
   const rows=arpEntries(d).filter(entry=>!arp[1]||arp[1]==='all'||entry.ip===arp[1]).map(({ip,address,port})=>columnRow(['Internet',ip,0,address,'arpa',port],[9,16,9,16,6]));
   return listRows('Total Numbers of Arp: '+rows.length+'\n'+columnRow(['Protocol','Address','Age(min)','Hardware','Type','Interface'],[9,16,9,16,6]),rows);
  }
+ const maxMacQuery=c.match(/^display mac-addr-table max-dynamic-mac-count interface(?: (.+))?$/i);
+ if(maxMacQuery){
+  const selected=maxMacQuery[1],ports=selected?[selected]:ifaceKeys(d).filter(p=>interfaceMacLimit(d,p));
+  if(selected&&!physical(d).some(p=>p.name===selected)&&!ifaceKeys(d).includes(selected))throw Error('Interface does not exist on '+d.model);
+  const {counts}=learnedInterfaceMacs(d),widths=[32,8,11];
+  return listRows(columnRow(['Interface','Limit','MAC count','Learning'],widths),ports.map(port=>{
+   const limit=interfaceMacLimit(d,port),count=counts.get(port)||0;
+   return columnRow([port,limit||'-',count,!limit||count<limit?'YES':'NO'],widths);
+  }));
+ }
  const macQuery=c.match(/^display mac-addr-table(?: address ([\da-f.]+))?(?: vlan-id (\d+))?(?: interface (.+))?$/i);
  if(macQuery){
-  const rows=lab.devices.filter(h=>!sw(h)&&arpSeen.has(h.id)).flatMap(h=>{
-   const v=hostV(h),hop=l2(d.id,h.id,v)?.[0];
-   const egress=hop&&(hop.a===d.id?hop.ap:hop.bp);
-   const aggregate=egress&&group(d,egress);
-   const port=aggregate?base(AG,aggregate):egress;
-   if(port?.startsWith('VXLAN '))return [];
-   if(!port||macQuery[1]&&macQuery[1].toLowerCase()!==mac(h)||macQuery[2]&&Number(macQuery[2])!==v||macQuery[3]&&norm(macQuery[3])!==port)return [];
-   return [columnRow([v,mac(h),'DYNAMIC',abbr(port),'N/A'],[6,16,10,18])];
-  });
-  return listRows(columnRow(['Vlan','MAC Address','Type','Interface','Live Time'],[6,16,10,18]),rows);
+  const {rows}=learnedInterfaceMacs(d);
+  const filtered=rows.filter(({vlan,mac,port})=>
+   (!macQuery[1]||macQuery[1].toLowerCase()===mac)&&(!macQuery[2]||Number(macQuery[2])===vlan)&&(!macQuery[3]||norm(macQuery[3])===port));
+  return listRows(columnRow(['Vlan','MAC Address','Type','Interface','Live Time'],[6,16,10,18]),
+   filtered.map(({vlan,mac,port})=>columnRow([vlan,mac,'DYNAMIC',abbr(port),'N/A'],[6,16,10,18])));
  }
  throw Error('command not found');
 }
@@ -1487,6 +1522,7 @@ function display(d,c){
 const supportCommands=['display system diag-info','display system diag-info {text}','display system diag-info {text} component {text}','tech-support package','tech-support package basic','tech-support package {text}'];
 const checkpointCommands=['checkpoint','checkpoint {text}','checkpoint description {rest}','checkpoint {text} description {rest}','unset checkpoint {text}','cleanup checkpoint database',...['',' display-differences',' ignore-results'].map(option=>'rollback current-config checkpoint {text}'+option)];
 const cliDisplay=[
+ 'display mac-addr-table max-dynamic-mac-count interface','display mac-addr-table max-dynamic-mac-count interface {if}',
  'display service','display debugging','display cpu','display cpu core','display memory','display fan','display power',
  'display version slots','display version slots {slot}',
  'display aggregateport summary','display aggregateport {number} summary','display aggregateport {number}','display aggregateport',
@@ -1526,7 +1562,7 @@ const cliConfig={
   'switch-port','switch-port mode access','switch-port mode trunk','switch-port access vlan {number}',
   'switch-port trunk pvid vlan {number}','switch-port trunk allow-pass vlan all',
   ...['only','add','remove','except'].map(x=>'switch-port trunk allow-pass vlan '+x+' {list}'),
-  'shutdown','speed auto','speed {rate}','port-group {number}','port-group {number} mode active','port-group {number} mode passive',
+  'max-dynamic-mac-count {number}','shutdown','speed auto','speed {rate}','port-group {number}','port-group {number} mode active','port-group {number} mode passive',
   'ip address {cidr}','ip address {ipv4} {mask}','mac-address {mac}','lldp enable','lldp mode tx','lldp mode rx','lldp mode txrx',
   'stp cost {number}','stp mst {number} cost {number}','stp edged-port','stp edged-port enable',
   'peer-link','vap {number}','overlaytunnel source {ipv4}','overlaytunnel destination {ipv4}',
@@ -1552,7 +1588,7 @@ const cliConfig={
 const cliRemove={
  global:['lldp enable','stp','lacp system-priority','split interface {if}','split interface {if} split-type {number}'],
  'router bgp':['bgp log-neighbor-changes'],
- interface:['shutdown','switch-port','mac-address-learning','speed','lldp enable','lldp mode',
+ interface:['shutdown','switch-port','mac-address-learning','max-dynamic-mac-count','speed','lldp enable','lldp mode',
   'lacp port-priority','lacp system-id','lacp short-timeout','ip ospf hello-period','ip ospf dead-period','ip ospf priority-value',
   'port-group','port-group {number}','peer-link','switch-port mode access','switch-port mode trunk']
 };
@@ -5289,7 +5325,7 @@ const commandChapters=[
  ['基本配置','Basic Configuration','基本設定',/^(?:alias|load alias|display (?:this-config|current-config|startup-config|checkpoint|service|version|debugging)|checkpoint|rollback|cleanup checkpoint|hostname|config-system|privilege|write|save|return|end|exit)/],
  ['告警管理','Alarm Management','アラーム管理',/^display alarm/],
  ['接口','Interface','インターフェース',/^(?:display (?:interfaces|split|aggregateport|lacp)|(?:define )?interface|split|aggregateport|port-group|lacp|shutdown|speed|bandwidth|description|descriptive-name)/],
- ['以太网交换','Ethernet Switching','イーサネットスイッチング',/^(?:display (?:vlan|lldp|mac-addr-table|stp)|vlan|switch-port|lldp|mac-address|stp)/],
+ ['以太网交换','Ethernet Switching','イーサネットスイッチング',/^(?:display (?:vlan|lldp|mac-addr-table|stp)|vlan|switch-port|lldp|mac-address|max-dynamic-mac-count|stp)/],
  ['IP 服务','IP Service','IP サービス',/^(?:display arp-info|ip address|ipv6 address)/],
  ['IP 路由','IP Routing','IP ルーティング',/^(?:display (?:ip |ipv6 |bgp-instance)|router|bgp|peer |ip |ipv6 |network|router-id|passive-interface|address-family)/],
  ['组播','Multicast','マルチキャスト',/^(?:display (?:igmp|pim|mld)|igmp|pim|mld)/],
@@ -5305,8 +5341,8 @@ const commandSubchapters={
  0:[['通用CLI命令','General CLI Commands','一般 CLI コマンド',/^(?:alias|load alias|config-system|privilege|exit|return|end)/],
     ['基本管理','Basic Management','基本管理',/./]],
  2:[['以太网接口','Ethernet Interface','イーサネットインターフェース',/^(?!.*(?:aggregateport|port-group|lacp))/],
-    ['聚合接口与 LACP','Aggregate Interface and LACP','集約インターフェースと LACP',/./]],
- 3:[['MAC 地址','MAC Address','MAC アドレス',/mac-addr|mac-address/],['VLAN','VLAN','VLAN',/vlan|switch-port/],
+    ['聚合接口与 LACP','Aggregate Interface and LACP','LAGとLACP',/./]],
+ 3:[['MAC 地址','MAC Address','MAC アドレス',/mac-addr|mac-address|max-dynamic-mac-count/],['VLAN','VLAN','VLAN',/vlan|switch-port/],
     ['MSTP','MSTP','MSTP',/stp/],['LLDP','LLDP','LLDP',/lldp/]],
  4:[['ARP','ARP','ARP',/arp-info/],['IP 基础','IP Basics','IP 基本機能',/./]],
  5:[['静态路由','Static Route','スタティックルート',/^ip route-config/],
