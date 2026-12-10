@@ -144,8 +144,8 @@ html[lang="ja"] .command-chapter button{white-space:nowrap}
   <h2 id="versionTitle" tabindex="-1">版本说明 <span class="version-label">v1.0.2</span></h2>
 
   <section aria-labelledby="backgroundTitle">
-   <h3 id="backgroundTitle">使用背景</h3>
-   <p>面向 Micas 售前演示、客户培训和新同事上手。用一个离线 HTML 搭建小型拓扑、练习 HulkOS CLI，并观察配置变化对链路和协议状态的影响，可用于初步检查配置思路。</p>
+   <h3 id="backgroundTitle">模拟器概览</h3>
+   <p>通过示例拓扑，您可以试用 HulkOS 的基本 CLI 命令和网络配置，并观察配置变更后链路和协议状态如何变化。</p>
   </section>
 
   <section aria-labelledby="revisionHistoryTitle">
@@ -277,7 +277,7 @@ const translations={
  '删除设备':['Delete device','デバイスを削除'],'IP 地址':['IP address','IP アドレス'],'前缀长度':['Prefix length','プレフィックス長'],
  '默认网关':['Default gateway','デフォルトゲートウェイ'],'应用 IP':['Apply IP settings','IP 設定を適用'],'网关':['Gateway','ゲートウェイ'],
  '串口终端':['Serial console','シリアルコンソール'],'终端输出':['Console output','コンソール出力'],'CLI 命令，按 Enter 执行':['CLI command, press Enter to run','CLI コマンド（Enter で実行）'],
- '使用背景':['Purpose','用途'],'使用方法':['Getting started','使い方'],'支持的产品与实验':['Supported products and labs','対応製品とラボ'],'当前限制':['Current limitations','現在の制限'],
+ '模拟器概览':['Simulator overview','シミュレーターの概要'],'使用方法':['Getting started','使い方'],'支持的产品与实验':['Supported products and labs','対応製品とラボ'],'当前限制':['Current limitations','現在の制限'],
  '速率不匹配':['Speed mismatch','速度不一致'],'端口速率不匹配':['Port speed mismatch','ポート速度が不一致'],
  '端口已关闭':['Port is shut down','ポートはシャットダウン中'],'LACP 未选中':['LACP member not selected','LACP メンバーは未選択'],
  '端口已拆分、合并或不可用':['Port has been split, merged, or is unavailable','ポートが分割・統合されたか、利用できません'],
@@ -306,7 +306,7 @@ const localizedSections=[
  ["#changesTitle + ul li:nth-child(2)", "<strong>CLI and diagnostics.</strong> Question-mark help lists candidates alphabetically, one per line. Interface hints are filtered by model, and history recall shows the full command. All switch models use <code>interface range</code> for batch configuration. Added aggregation, VSU, system status, checkpoint, and support commands, with downloadable simulated diagnostic reports. An aggregate requires matching interface types. An aggregate that starts and stays Down generates no transition log.", "<strong>CLI と診断。</strong> 「?」の候補をアルファベット順で 1 行ずつ表示します。インターフェース候補は機種ごとに絞り込み、履歴からはコマンド全体を呼び出せます。全機種で一括設定には <code>interface range</code> を使用します。集約ポート、VSU、システム状態、チェックポイント、診断のコマンドを追加し、シミュレーションの診断レポートをダウンロードできます。同じ種類のインターフェースのみ集約でき、初期状態のまま Down の場合は状態変化ログを出力しません。"],
  ["#changesTitle + ul li:nth-child(3)", "<strong>Protocol labs and tables.</strong> Completed the VTEP source and peer routes for static VXLAN and added an OSPF + iBGP Loopback-peering preset. Applying a preset runs simulated host probes to populate the applicable ARP and MAC tables. Query VXLAN MACs with <code>display vxlan mac-addr-table</code>, filter by VNI, or view remote MACs synchronized by BGP EVPN.", "<strong>プロトコルのラボとテーブル。</strong> 静的 VXLAN の VTEP 送信元と対向ルートを補完し、OSPF + iBGP のループバックピアリングを追加しました。プリセット適用時にサーバー間の疎通をシミュレートし、該当する ARP・MAC エントリーを学習します。<code>display vxlan mac-addr-table</code>、VNI 指定、BGP EVPN で同期したリモート MAC の照会に対応します。"],
 
- ['#backgroundTitle + p','Build small topologies, practice the HulkOS CLI, and observe simulated link and protocol changes in one offline HTML file. The tool supports Micas presales demos, customer training, onboarding, and preliminary configuration checks.','Micas のプリセールスデモ、お客様向けトレーニング、新任者の学習に使えます。オフライン HTML で小規模トポロジーを構築し、HulkOS CLI の操作と設定変更によるリンク・プロトコル状態の変化を確認できます。'],
+ ["#backgroundTitle + p", "Use the sample topologies to try basic HulkOS CLI commands and network configuration. Change the settings to see how link and protocol states respond.", "HulkOS ネットワークシミュレーターでは、サンプルトポロジーを使って、HulkOS の基本的な CLI 操作やネットワーク設定をお試しいただけます。設定を変更し、リンクやプロトコルの状態がどう変わるかを確認できます。"],
  ['#usageTitle + ol li:nth-child(1)','<strong>Build a topology.</strong> Select a preset and click Apply topology, or apply an empty lab and add devices.','<strong>トポロジーを構築。</strong> プリセットを選び、「トポロジーを適用」をクリックします。空のラボを適用してデバイスを追加することもできます。'],
  ['#usageTitle + ol li:nth-child(2)','<strong>Connect ports.</strong> Click the source device, select Add link and a source port, then drag the cable to the destination device. While dragging, green marks devices with a free port at a matching speed. Orange marks devices you can connect at a mismatched speed, which results in a red link. Hover over an unavailable target to see why it cannot be connected.','<strong>ポートを接続。</strong> 接続元デバイスをクリックして「リンクを追加」と接続元ポートを選び、接続先にドラッグします。ドラッグ中、速度が一致する空きポートがあるデバイスは緑、速度が一致しなくても配線できるデバイスはオレンジで表示されます。速度が一致しないまま配線すると、リンクは赤で表示されます。接続できないデバイスにカーソルを合わせると、理由が表示されます。'],
  ['#usageTitle + ol li:nth-child(3)','<strong>Configure and verify.</strong> Click a device to open its CLI. Use Enter to run, Tab to complete, and <code>?</code> for help. Check state and reachability with <code>display</code> and <code>ping</code>. Use <code>arp -a</code> on a server to check its ARP table.','<strong>設定して確認。</strong> デバイスをクリックして CLI を開きます。Enter で実行、Tab で補完、<code>?</code> でヘルプを表示します。<code>display</code> と <code>ping</code> で状態と疎通を確認できます。サーバーの ARP テーブルは <code>arp -a</code> で確認できます。'],
